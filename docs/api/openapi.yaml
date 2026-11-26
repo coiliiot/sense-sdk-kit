@@ -1,0 +1,538 @@
+openapi: 3.0.3
+info:
+  title: Coiliiot Sense API
+  version: "1.0"
+  description: |
+    Staging API for testing with your own Coiliiot Sense kit. A key only sees
+    the devices of its own account. Values are metric and include calibration
+    offsets. Within v1, fields are only added, never renamed or removed.
+    Guides: README.md (quickstart), limits.md, webhooks.md.
+servers:
+  - url: https://us-central1-coiliiot-sense-staging.cloudfunctions.net/api/v1
+security:
+  - apiKey: []
+
+paths:
+  /me:
+    get:
+      summary: Account, key and device counts
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Me" }
+        "401": { $ref: "#/components/responses/Error" }
+
+  /gateways:
+    get:
+      summary: All gateways with their sensors
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Gateway" } }
+    post:
+      summary: Add a gateway after its Bluetooth setup
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [gateway_id]
+              properties: { gateway_id: { type: string, example: A1B2C3D4E5F6 } }
+      responses:
+        "201": { description: Added, content: { application/json: { schema: { $ref: "#/components/schemas/Gateway" } } } }
+        "200": { description: Already in this account, content: { application/json: { schema: { $ref: "#/components/schemas/Gateway" } } } }
+        "404": { description: "gateway_not_found: unknown gateway ID", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "409": { description: "already_owned: belongs to another account", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+
+  /gateways/{gateway_id}:
+    parameters: [{ $ref: "#/components/parameters/GatewayId" }]
+    get:
+      summary: One gateway
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Gateway" } } } }
+        "404": { $ref: "#/components/responses/Error" }
+    patch:
+      summary: Rename a gateway
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties: { name: { type: string, minLength: 1, maxLength: 64 } }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Gateway" } } } }
+        "400": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+    delete:
+      summary: Remove a gateway and its sensors from the account
+      responses:
+        "200":
+          description: Removed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  gateway_id: { type: string }
+                  deleted: { type: boolean }
+                  removed_sensors: { type: array, items: { type: string } }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /gateways/{gateway_id}/unregistered-sensors:
+    parameters: [{ $ref: "#/components/parameters/GatewayId" }]
+    get:
+      summary: Sensors this gateway heard in the last 5 minutes that aren't added yet
+      responses:
+        "200":
+          description: OK, strongest signal first
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  gateway_id: { type: string }
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        sensor_id: { type: string }
+                        model: { type: string }
+                        last_seen: { type: string, format: date-time }
+                        battery: { type: number, nullable: true }
+                        rssi: { type: number, nullable: true }
+
+  /gateways/{gateway_id}/firmware-update:
+    parameters: [{ $ref: "#/components/parameters/GatewayId" }]
+    post:
+      summary: Start a firmware update to a published version
+      description: The gateway installs it when online and restarts; `update_pending` shows until then.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [version]
+              additionalProperties: false
+              properties: { version: { type: string, example: "1.0.4" } }
+      responses:
+        "200": { description: Update sent, content: { application/json: { schema: { $ref: "#/components/schemas/Gateway" } } } }
+        "400": { description: "unknown_version, invalid_body", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "409": { description: "already_installed, update_pending", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+
+  /firmware:
+    get:
+      summary: Published firmware versions of a model, newest first
+      parameters:
+        - { name: model, in: query, required: true, schema: { type: string, example: Sense-RG-RW10 } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  model: { type: string }
+                  latest: { type: string, nullable: true, description: What regular accounts are offered }
+                  versions:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        version: { type: string }
+                        added_at: { type: string, format: date-time, nullable: true }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /sensors:
+    get:
+      summary: All sensors with latest values
+      parameters:
+        - { name: gateway_id, in: query, required: false, schema: { type: string } }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { type: array, items: { $ref: "#/components/schemas/Sensor" } }
+    post:
+      summary: Add a sensor the gateway hears
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sensor_id, gateway_id]
+              properties:
+                sensor_id: { type: string }
+                gateway_id: { type: string }
+      responses:
+        "201": { description: Added, content: { application/json: { schema: { $ref: "#/components/schemas/Sensor" } } } }
+        "200": { description: Already added, content: { application/json: { schema: { $ref: "#/components/schemas/Sensor" } } } }
+        "404": { description: "gateway_not_found, sensor_not_heard", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+        "409": { description: "already_owned", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+
+  /sensors/{sensor_id}:
+    parameters: [{ $ref: "#/components/parameters/SensorId" }]
+    get:
+      summary: One sensor
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Sensor" } } } }
+        "404": { $ref: "#/components/responses/Error" }
+    patch:
+      summary: Rename a sensor and/or set its tags
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name: { type: string, minLength: 1, maxLength: 64 }
+                tags:
+                  type: array
+                  maxItems: 20
+                  description: Tag labels. Existing labels are reused; new ones are created.
+                  items: { type: string, minLength: 1, maxLength: 32 }
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Sensor" } } } }
+        "400": { $ref: "#/components/responses/Error" }
+        "404": { $ref: "#/components/responses/Error" }
+    delete:
+      summary: Remove a sensor from the account
+      responses:
+        "200":
+          description: Removed
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: { sensor_id: { type: string }, deleted: { type: boolean } }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /sensors/{sensor_id}/alarm:
+    parameters: [{ $ref: "#/components/parameters/SensorId" }]
+    get:
+      summary: Alarm limits per property (null = off)
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/AlarmLimits" } } } }
+    put:
+      summary: Set alarm limits
+      description: Properties left out stay as they are. `null` turns that property's alarm off.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AlarmLimits" }
+            example: { temperature: { min: -25, max: -15 }, humidity: null }
+      responses:
+        "200": { description: The limits now, content: { application/json: { schema: { $ref: "#/components/schemas/AlarmLimits" } } } }
+        "400": { description: "invalid_value (outside the sensor's range, min not below max), not_supported (leak sensors)", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+
+  /sensors/{sensor_id}/calibration:
+    parameters: [{ $ref: "#/components/parameters/SensorId" }]
+    put:
+      summary: Set calibration offsets
+      description: Properties left out stay as they are. `0` or `null` removes the offset. Range ±20 (EC ±2000).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: { type: number, nullable: true } }
+            example: { temperature: -0.5, humidity: 2 }
+      responses:
+        "200": { description: The offsets now (0 = none), content: { application/json: { schema: { type: object, additionalProperties: { type: number } } } } }
+        "400": { $ref: "#/components/responses/Error" }
+
+  /sensors/{sensor_id}/readings:
+    parameters:
+      - { $ref: "#/components/parameters/SensorId" }
+      - { $ref: "#/components/parameters/From" }
+      - { $ref: "#/components/parameters/To" }
+      - { $ref: "#/components/parameters/Resolution" }
+      - { $ref: "#/components/parameters/Cursor" }
+      - { $ref: "#/components/parameters/Limit" }
+    get:
+      summary: History, oldest first
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sensor_id: { type: string }
+                  resolution: { type: string }
+                  from: { type: string, format: date-time }
+                  to: { type: string, format: date-time }
+                  units: { type: object, additionalProperties: { type: string }, example: { temperature: "°C", humidity: "%" } }
+                  data:
+                    type: array
+                    items:
+                      oneOf:
+                        - $ref: "#/components/schemas/RawPoint"
+                        - $ref: "#/components/schemas/SummaryPoint"
+                  next_cursor: { type: string, nullable: true }
+        "400": { description: "invalid_parameter, resolution_out_of_range (with oldest_available), not_supported (leak sensors)", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+
+  /sensors/{sensor_id}/events:
+    parameters:
+      - { $ref: "#/components/parameters/SensorId" }
+      - { $ref: "#/components/parameters/From" }
+      - { $ref: "#/components/parameters/To" }
+      - { $ref: "#/components/parameters/Cursor" }
+      - { $ref: "#/components/parameters/Limit" }
+    get:
+      summary: Alarm history (climate and soil sensors) or leaks (leak sensors), by start time
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sensor_id: { type: string }
+                  from: { type: string, format: date-time }
+                  to: { type: string, format: date-time }
+                  data:
+                    type: array
+                    items:
+                      oneOf:
+                        - $ref: "#/components/schemas/AlarmEvent"
+                        - $ref: "#/components/schemas/LeakEvent"
+                  next_cursor: { type: string, nullable: true }
+
+  /sensors/{sensor_id}/export:
+    parameters:
+      - { $ref: "#/components/parameters/SensorId" }
+      - { $ref: "#/components/parameters/From" }
+      - { $ref: "#/components/parameters/To" }
+      - { $ref: "#/components/parameters/Resolution" }
+      - { name: format, in: query, schema: { type: string, enum: [csv], default: csv } }
+    get:
+      summary: CSV file, same columns as the app's export (UTC times, metric, calibrated)
+      responses:
+        "200":
+          description: CSV (info rows, a blank line, then Timestamp (UTC) and avg/min/max per property). Max 20,000 rows.
+          content:
+            text/csv: { schema: { type: string } }
+        "400": { description: "range_too_large, resolution_out_of_range, not_supported", content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+
+  /webhook:
+    put:
+      summary: Set up, change or resume the webhook
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [url]
+              properties:
+                url: { type: string, format: uri, description: "https:// and a public host" }
+                events: { type: array, items: { type: string, enum: [reading, alarm, offline, leak] }, description: "Default: all" }
+                rotate_secret: { type: boolean, description: Issue a new secret }
+      responses:
+        "200":
+          description: Saved. `secret` only when created or rotated.
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: "#/components/schemas/Webhook"
+                  - type: object
+                    properties: { secret: { type: string, example: "whsec_…" } }
+        "400": { $ref: "#/components/responses/Error" }
+    get:
+      summary: The webhook setup (no secret)
+      responses:
+        "200": { description: OK, content: { application/json: { schema: { $ref: "#/components/schemas/Webhook" } } } }
+        "404": { $ref: "#/components/responses/Error" }
+    delete:
+      summary: Remove the webhook
+      responses:
+        "200": { description: Removed, content: { application/json: { schema: { type: object, properties: { deleted: { type: boolean } } } } } }
+        "404": { $ref: "#/components/responses/Error" }
+
+  /webhook/test:
+    post:
+      summary: Send a test event now
+      responses:
+        "200":
+          description: What your server answered
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  delivered: { type: boolean }
+                  delivery_id: { type: string }
+                  status_code: { type: integer, nullable: true }
+                  ms: { type: integer }
+                  error: { type: string, description: "timeout, address_not_allowed, …" }
+
+components:
+  securitySchemes:
+    apiKey:
+      type: http
+      scheme: bearer
+      description: "API key from our email: csk_test_ + 32 characters"
+
+  parameters:
+    GatewayId: { name: gateway_id, in: path, required: true, schema: { type: string } }
+    SensorId: { name: sensor_id, in: path, required: true, schema: { type: string } }
+    From: { name: from, in: query, schema: { type: string }, description: "ISO 8601 or Unix ms. Default: 24 h before `to` (or the oldest kept data of the requested resolution)" }
+    To: { name: to, in: query, schema: { type: string }, description: "ISO 8601 or Unix ms, exclusive. Default: now" }
+    Resolution: { name: resolution, in: query, schema: { type: string, enum: [raw, 15min, hourly, 4hour, 12hour, daily] }, description: "Default: chosen from the range" }
+    Cursor: { name: cursor, in: query, schema: { type: string }, description: next_cursor of the previous page }
+    Limit: { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 1000, default: 1000 } }
+
+  responses:
+    Error:
+      description: Error
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
+
+  schemas:
+    Error:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code: { type: string, example: sensor_not_found }
+            message: { type: string }
+          additionalProperties: true
+
+    Me:
+      type: object
+      properties:
+        account:
+          type: object
+          properties:
+            email: { type: string }
+            type: { type: string, example: business }
+            environment: { type: string, enum: [staging, dedicated] }
+        key:
+          type: object
+          properties:
+            key_id: { type: string, example: csk_test_a1b2c3d4 }
+            created_at: { type: string, format: date-time }
+        counts:
+          type: object
+          properties: { gateways: { type: integer }, sensors: { type: integer } }
+
+    Gateway:
+      type: object
+      properties:
+        gateway_id: { type: string }
+        name: { type: string }
+        model: { type: string, example: Sense-RG-RW10 }
+        firmware_version: { type: string, nullable: true }
+        online: { type: boolean, description: Sent something in the last 10 minutes }
+        last_seen: { type: string, format: date-time, nullable: true }
+        update_pending: { type: string, nullable: true, description: Version waiting to be installed }
+        sensors:
+          type: array
+          items:
+            type: object
+            properties: { sensor_id: { type: string }, name: { type: string }, model: { type: string } }
+
+    Sensor:
+      type: object
+      properties:
+        sensor_id: { type: string }
+        gateway_id: { type: string }
+        name: { type: string }
+        model: { type: string, example: Sense-RS-TH10 }
+        type: { type: string, enum: [climate, soil, leak, other] }
+        tags: { type: array, items: { type: string } }
+        online: { type: boolean }
+        last_seen: { type: string, format: date-time, nullable: true }
+        battery: { type: number, nullable: true, description: "%" }
+        rssi: { type: number, nullable: true, description: dBm }
+        latest:
+          type: object
+          nullable: true
+          description: "Climate: time + temperature, humidity. Soil: time + moisture, temperature, ec. Leak: state, last_triggered_at, last_recovered_at."
+          additionalProperties: true
+        alarm: { $ref: "#/components/schemas/AlarmLimits" }
+        calibration: { type: object, additionalProperties: { type: number }, description: Non-zero offsets only }
+
+    AlarmLimits:
+      type: object
+      description: "Per property: {min, max} or null (off)"
+      additionalProperties:
+        type: object
+        nullable: true
+        properties:
+          min: { type: number, nullable: true }
+          max: { type: number, nullable: true }
+
+    RawPoint:
+      type: object
+      description: "resolution=raw"
+      properties:
+        time: { type: string, format: date-time }
+      additionalProperties: { type: number, nullable: true }
+      example: { time: "2026-11-26T08:05:57Z", temperature: 21.4, humidity: 45.78 }
+
+    SummaryPoint:
+      type: object
+      properties:
+        time: { type: string, format: date-time, description: Start of the window }
+        count: { type: integer, description: Readings in the window }
+      additionalProperties:
+        type: object
+        properties: { avg: { type: number }, min: { type: number }, max: { type: number } }
+
+    AlarmEvent:
+      type: object
+      properties:
+        event_id: { type: string }
+        type: { type: string, enum: [alarm] }
+        property: { type: string, example: temperature }
+        limit: { type: string, enum: [min, max] }
+        limit_value: { type: number }
+        started_at: { type: string, format: date-time }
+        ended_at: { type: string, format: date-time, nullable: true }
+        duration_ms: { type: integer, nullable: true }
+        peak: { type: number, nullable: true, description: Most extreme value while past the limit }
+        end_reason: { type: string, nullable: true, enum: [recovered, limits_changed, alarm_removed] }
+
+    LeakEvent:
+      type: object
+      properties:
+        event_id: { type: string }
+        type: { type: string, enum: [leak] }
+        started_at: { type: string, format: date-time }
+        ended_at: { type: string, format: date-time, nullable: true }
+        duration_ms: { type: integer, nullable: true }
+
+    Webhook:
+      type: object
+      properties:
+        url: { type: string }
+        events: { type: array, items: { type: string } }
+        status: { type: string, enum: [active, paused] }
+        failing_since: { type: string, format: date-time, nullable: true }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }

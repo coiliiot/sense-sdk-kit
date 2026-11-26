@@ -27,6 +27,18 @@ sign-in screen or unable to provision a gateway:
   project entirely. This isn't something you can do yourself; contact
   Coiliiot to have it OTA'd.
 
+## Server API
+
+For your server, dashboard or ERP: read live values and history, change
+settings, add and remove devices, start firmware updates, export CSV and get
+readings and alarms pushed to your URL. Uses an API key (`csk_test_…`) that
+we send with your staging account.
+
+- [`docs/api/README.md`](docs/api/README.md): quickstart (curl, Python, Node)
+- [`docs/api/openapi.yaml`](docs/api/openapi.yaml): full reference
+- [`docs/api/webhooks.md`](docs/api/webhooks.md): push delivery and signature check
+- [`docs/api/limits.md`](docs/api/limits.md): retention, freshness, rate limits, firewall list
+
 ## React Native
 
 <img src="docs/demo.gif" alt="RN demo app: sign in, scan, provision, register, claim sensors" width="320">
