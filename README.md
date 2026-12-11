@@ -87,3 +87,9 @@ Every platform ships from a [GitHub Release](../../releases) with its
 compiled artifact attached (the iOS one as a zipped `.xcframework`), so
 you don't need repo tree access to grab a copy — see each platform's own
 README for the exact install command.
+
+Release tags (e.g. `v0.2.0`) version the kit as a whole, while each
+artifact's filename carries that SDK's own package version. So the
+Android and React Native files in the `v0.2.0` release are still named
+`coiliiot-sense-sdk-0.1.0.*`: that SDK's package version hasn't changed,
+and those are the right files to install.
