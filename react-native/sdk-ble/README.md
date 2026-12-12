@@ -13,19 +13,19 @@ firmware also needs `accountId` set to the signed-in user's id (see
 
 ## Install
 
-Download `coiliiot-sense-ble-0.2.0.tgz` from the
+Download `coiliiot-sense-ble-0.3.0.tgz` from the
 [latest release](https://github.com/coiliiot/sense-sdk-kit/releases/latest),
 then:
 
 ```
-npm install ./coiliiot-sense-ble-0.2.0.tgz
+npm install ./coiliiot-sense-ble-0.3.0.tgz
 npm install react-native-ble-plx
 ```
 
 Or install straight from the release URL:
 
 ```
-npm install https://github.com/coiliiot/sense-sdk-kit/releases/download/v0.3.0/coiliiot-sense-ble-0.2.0.tgz
+npm install https://github.com/coiliiot/sense-sdk-kit/releases/download/v0.3.0/coiliiot-sense-ble-0.3.0.tgz
 ```
 
 `react-native-ble-plx` is the only package you need to add. None of the

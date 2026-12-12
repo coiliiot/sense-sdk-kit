@@ -27,8 +27,8 @@ Open this folder in Android Studio, or from the command line:
 ```
 
 The SDK is referenced directly from
-`../sdk-ble/coiliiot-sense-ble-0.2.0.aar` and
-`../sdk-cloud/coiliiot-sense-cloud-0.2.0.aar` — already wired up in
+`../sdk-ble/coiliiot-sense-ble-0.3.0.aar` and
+`../sdk-cloud/coiliiot-sense-cloud-0.3.0.aar` — already wired up in
 `app/build.gradle.kts`, nothing to install separately.
 
 The demo uses both parts of the SDK. **It starts with sign-in**: the

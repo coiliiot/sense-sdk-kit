@@ -23,13 +23,13 @@ Coiliiot account.
 
 ## Setup
 
-The SDK is referenced from `../sdk-ble/coiliiot-sense-ble-0.2.0.tgz` and
-`../sdk-cloud/coiliiot-sense-cloud-0.2.0.tgz` — already wired up in
+The SDK is referenced from `../sdk-ble/coiliiot-sense-ble-0.3.0.tgz` and
+`../sdk-cloud/coiliiot-sense-cloud-0.3.0.tgz` — already wired up in
 `package.json`:
 
 ```json
-"@coiliiot/sense-ble": "file:../sdk-ble/coiliiot-sense-ble-0.2.0.tgz",
-"@coiliiot/sense-cloud": "file:../sdk-cloud/coiliiot-sense-cloud-0.2.0.tgz"
+"@coiliiot/sense-ble": "file:../sdk-ble/coiliiot-sense-ble-0.3.0.tgz",
+"@coiliiot/sense-cloud": "file:../sdk-cloud/coiliiot-sense-cloud-0.3.0.tgz"
 ```
 
 These point at `.tgz` files, not folders, so npm extracts real files

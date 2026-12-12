@@ -39,11 +39,11 @@ dependencies {
     // declared explicitly to give the .aars what they need at runtime.
     //
     // Bluetooth part: needs only kotlinx-coroutines-android.
-    implementation(files("../../sdk-ble/coiliiot-sense-ble-0.2.0.aar"))
+    implementation(files("../../sdk-ble/coiliiot-sense-ble-0.3.0.aar"))
     // Cloud part: needs the Firebase and coroutines lines below. An app
     // whose gateways run custom firmware (talking to its own cloud) leaves
     // out this .aar and the Firebase lines.
-    implementation(files("../../sdk-cloud/coiliiot-sense-cloud-0.2.0.aar"))
+    implementation(files("../../sdk-cloud/coiliiot-sense-cloud-0.3.0.aar"))
 
     implementation(platform("com.google.firebase:firebase-bom:34.19.0"))
     implementation("com.google.firebase:firebase-auth")

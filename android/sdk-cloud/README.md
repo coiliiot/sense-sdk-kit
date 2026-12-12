@@ -24,8 +24,8 @@ them directly:
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation(files("libs/coiliiot-sense-ble-0.2.0.aar"))   // Bluetooth part
-    implementation(files("libs/coiliiot-sense-cloud-0.2.0.aar")) // Cloud part
+    implementation(files("libs/coiliiot-sense-ble-0.3.0.aar"))   // Bluetooth part
+    implementation(files("libs/coiliiot-sense-cloud-0.3.0.aar")) // Cloud part
 }
 ```
 

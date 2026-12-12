@@ -13,14 +13,14 @@ firmware also needs `accountId` set to the signed-in user's id (see
 
 ## Install
 
-Download `coiliiot-sense-ble-0.2.0.aar` from the
+Download `coiliiot-sense-ble-0.3.0.aar` from the
 [latest release](https://github.com/coiliiot/sense-sdk-kit/releases/latest)
 into your project (e.g. a `libs/` folder):
 
 ```kotlin
 // app/build.gradle.kts
 dependencies {
-    implementation(files("libs/coiliiot-sense-ble-0.2.0.aar"))
+    implementation(files("libs/coiliiot-sense-ble-0.3.0.aar"))
     // A raw .aar doesn't bring its own dependencies, so add this one:
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
 }

@@ -21,13 +21,13 @@ A working reference app using every function below lives in the sibling
 Download both tarballs from the [latest release](https://github.com/coiliiot/sense-sdk-kit/releases/latest), then:
 
 ```
-npm install ./coiliiot-sense-ble-0.2.0.tgz ./coiliiot-sense-cloud-0.2.0.tgz
+npm install ./coiliiot-sense-ble-0.3.0.tgz ./coiliiot-sense-cloud-0.3.0.tgz
 ```
 
 Or install directly from the release URLs without downloading them first:
 
 ```
-npm install https://github.com/coiliiot/sense-sdk-kit/releases/download/v0.3.0/coiliiot-sense-ble-0.2.0.tgz https://github.com/coiliiot/sense-sdk-kit/releases/download/v0.3.0/coiliiot-sense-cloud-0.2.0.tgz
+npm install https://github.com/coiliiot/sense-sdk-kit/releases/download/v0.3.0/coiliiot-sense-ble-0.3.0.tgz https://github.com/coiliiot/sense-sdk-kit/releases/download/v0.3.0/coiliiot-sense-cloud-0.3.0.tgz
 ```
 
 Peer dependencies (install in your own app if not already present):
