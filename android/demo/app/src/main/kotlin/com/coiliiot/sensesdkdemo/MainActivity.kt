@@ -88,12 +88,12 @@ private fun DemoScreen(vm: DemoViewModel) {
     ) {
         Text("Coiliiot Sense SDK Demo", fontSize = 20.sp, fontWeight = FontWeight.Bold)
         Text(
-            if (vm.ready) "SDK ready — coiliiot-sense-staging" else "Initializing…",
+            if (vm.ready) "Cloud part ready — coiliiot-sense-staging" else "Initializing the cloud part…",
             style = MaterialTheme.typography.bodySmall,
         )
 
         if (!vm.signedIn) {
-            Section(title = "1. Sign in") {
+            Section(title = "1. Sign in", part = Part.Cloud) {
                 OutlinedTextField(
                     vm.email,
                     vm::updateEmail,
@@ -114,12 +114,13 @@ private fun DemoScreen(vm: DemoViewModel) {
                 )
             }
         } else {
-            Section(title = "Signed in", done = true) {
+            Section(title = "1. Signed in", part = Part.Cloud, done = true) {
                 DemoButton("Sign Out", onClick = vm::signOut, enabled = !vm.busy, loading = vm.busyKey == "signOut")
             }
 
             Section(
-                title = "2. Scan for a gateway over BLE",
+                title = "2. Scan for a gateway",
+                part = Part.Bluetooth,
                 done = vm.connectedGatewayId != null || vm.gatewayId.isNotEmpty(),
             ) {
                 if (vm.scanning) {
@@ -149,6 +150,7 @@ private fun DemoScreen(vm: DemoViewModel) {
             if (vm.connectedGatewayId != null || vm.gatewayId.isNotEmpty()) {
                 Section(
                     title = "3. Send WiFi credentials",
+                    part = Part.Bluetooth,
                     done = vm.connectedGatewayId == null && vm.gatewayId.isNotEmpty(),
                 ) {
                     Hint(
@@ -179,8 +181,14 @@ private fun DemoScreen(vm: DemoViewModel) {
             }
 
             if (vm.gatewayId.isNotEmpty()) {
-                Section(title = "4. Register the gateway to your account", done = vm.activeGatewayId.isNotEmpty()) {
+                Section(title = "4. Register the gateway to your account", part = Part.Cloud, done = vm.activeGatewayId.isNotEmpty()) {
                     Hint("Gateway: ${abbreviateId(vm.gatewayId)}")
+                    if (vm.setupUnconfirmed && vm.activeGatewayId.isEmpty()) {
+                        Hint(
+                            "The gateway didn't confirm its WiFi setup over Bluetooth, but it may have worked. " +
+                                "Try registering. If that fails, scan and send the WiFi details again.",
+                        )
+                    }
                     if (vm.activeGatewayId.isNotEmpty()) {
                         DemoButton(
                             "Remove Gateway",
@@ -200,7 +208,7 @@ private fun DemoScreen(vm: DemoViewModel) {
             }
 
             if (vm.activeGatewayId.isNotEmpty()) {
-                Section(title = "5. Claim a sensor", done = vm.registeredSensors.isNotEmpty()) {
+                Section(title = "5. Claim a sensor", part = Part.Cloud, done = vm.registeredSensors.isNotEmpty()) {
                     if (vm.unregisteredSensors.isEmpty()) {
                         Hint("No unclaimed sensors seen yet.")
                     } else {
@@ -208,7 +216,7 @@ private fun DemoScreen(vm: DemoViewModel) {
                     }
                 }
 
-                Section(title = "6. Your claimed sensors") {
+                Section(title = "6. Your claimed sensors", part = Part.Cloud) {
                     if (vm.registeredSensors.isEmpty()) {
                         Hint("No sensors claimed yet.")
                     } else {
@@ -233,6 +241,13 @@ private fun DemoScreen(vm: DemoViewModel) {
             }
         }
     }
+}
+
+// Which SDK part a step uses, shown under its title as a colored tag:
+// blue for Bluetooth, purple for Cloud (lighter shades in dark mode).
+private enum class Part(val label: String, val light: Color, val dark: Color) {
+    Bluetooth("Bluetooth part · coiliiot-sense-ble", Color(0xFF0369A1), Color(0xFF38BDF8)),
+    Cloud("Cloud part · coiliiot-sense-cloud", Color(0xFF7C3AED), Color(0xFFA78BFA)),
 }
 
 @Composable
@@ -337,7 +352,7 @@ private fun ClaimedSensorRow(sensor: SdkSensor, vm: DemoViewModel) {
 }
 
 @Composable
-private fun Section(title: String, done: Boolean = false, content: @Composable () -> Unit) {
+private fun Section(title: String, part: Part? = null, done: Boolean = false, content: @Composable () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -357,6 +372,18 @@ private fun Section(title: String, done: Boolean = false, content: @Composable (
         ) {
             Text(title, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
             if (done) Text("✓ Done", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = DoneGreen)
+        }
+        if (part != null) {
+            val color = if (isSystemInDarkTheme()) part.dark else part.light
+            Text(
+                part.label,
+                fontSize = 12.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = color,
+                modifier = Modifier
+                    .border(1.dp, color, RoundedCornerShape(10.dp))
+                    .padding(horizontal = 8.dp, vertical = 2.dp),
+            )
         }
         content()
     }

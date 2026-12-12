@@ -1,6 +1,16 @@
-import CoiliiotSenseSDK
+import CoiliiotSenseBLE
+import CoiliiotSenseCloud
 import Foundation
 
+// Only the Cloud part uses this. The Bluetooth part needs no
+// configuration.
+//
+// The demo starts with signing in because the gateways it is meant for run
+// Coiliiot's staging firmware, which needs the signed-in user's id along
+// with the WiFi credentials. The Bluetooth part itself does not need the
+// Cloud part: an app for custom firmware can use CoiliiotSenseBLE alone,
+// with no account.
+//
 // Coiliiot-provided sandbox config for coiliiot-sense-staging. Not a
 // secret — a Firebase Web config, meaningless without a signed-in test
 // account, which is what actually gates access (see the Firestore/RTDB
@@ -56,6 +66,9 @@ final class DemoViewModel: ObservableObject {
     // Known once connected/provisioned; never hand-typed.
     @Published var gatewayId = ""
     @Published var activeGatewayId = ""
+    // The gateway got the WiFi details but its answer never arrived over
+    // Bluetooth, so setup may or may not have worked.
+    @Published var setupUnconfirmed = false
 
     @Published var allSensors: [SdkSensor] = []
     var unregisteredSensors: [SdkSensor] { allSensors.filter { !$0.is_registered } }
@@ -88,9 +101,10 @@ final class DemoViewModel: ObservableObject {
     }
 
     init() {
+        // Only the Cloud part needs setting up; the Bluetooth part has none.
         SenseSdk.initSdk(config: sdkConfig)
         ready = true
-        log("SDK initialized against coiliiot-sense-staging")
+        log("Cloud part initialized against coiliiot-sense-staging")
     }
 
     private func runStep(_ key: String, action: @escaping () async throws -> Void) {
@@ -113,7 +127,7 @@ final class DemoViewModel: ObservableObject {
         stopScanFn?()
         scannedDevices = []
         scanning = true
-        stopScanFn = CoiliiotSenseSDK.scanForGateways(
+        stopScanFn = CoiliiotSenseBLE.scanForGateways(
             onUpdate: { [weak self] devices in
                 Task { @MainActor in self?.scannedDevices = devices }
             },
@@ -134,7 +148,7 @@ final class DemoViewModel: ObservableObject {
     func signIn() {
         runStep("signIn") { [weak self] in
             guard let self else { return }
-            let user = try await CoiliiotSenseSDK.signIn(email: self.email, password: self.password)
+            let user = try await CoiliiotSenseCloud.signIn(email: self.email, password: self.password)
             self.signedIn = true
             self.log("Signed in as \(user.email ?? "unknown")")
 
@@ -146,7 +160,7 @@ final class DemoViewModel: ObservableObject {
             // Only adopts a restored gateway if nothing is already active
             // locally, so this doesn't clobber a provisioning flow
             // already in progress in this same session.
-            self.stopListeningForGateways = try CoiliiotSenseSDK.listenForGateways { [weak self] gateways in
+            self.stopListeningForGateways = try CoiliiotSenseCloud.listenForGateways { [weak self] gateways in
                 Task { @MainActor in
                     guard let self else { return }
                     guard let gateway = gateways.first, self.activeGatewayId.isEmpty else { return }
@@ -154,7 +168,7 @@ final class DemoViewModel: ObservableObject {
                     self.gatewayId = gateway.gateway_id
                     self.log("Restored previously registered gateway \(abbreviateId(gateway.gateway_id))")
                     self.stopListeningForSensors?()
-                    self.stopListeningForSensors = try? CoiliiotSenseSDK.listenForSensors(gateway.gateway_id) { [weak self] sensors in
+                    self.stopListeningForSensors = try? CoiliiotSenseCloud.listenForSensors(gateway.gateway_id) { [weak self] sensors in
                         Task { @MainActor in self?.allSensors = sensors }
                     }
                 }
@@ -165,13 +179,19 @@ final class DemoViewModel: ObservableObject {
     func signOut() {
         runStep("signOut") { [weak self] in
             guard let self else { return }
-            try CoiliiotSenseSDK.signOut()
+            // The Bluetooth steps are hidden while signed out, so end them too.
+            self.stopScan()
+            if let connected = self.connectedGatewayId {
+                CoiliiotSenseBLE.disconnectFromGateway(connected)
+                self.connectedGatewayId = nil
+            }
+            self.scannedDevices = []
+            try CoiliiotSenseCloud.signOut()
             self.stopListeningForGateways?()
             self.stopListeningForGateways = nil
             self.stopListeningForSensors?()
             self.stopListeningForSensors = nil
             self.signedIn = false
-            self.connectedGatewayId = nil
             self.gatewayId = ""
             self.activeGatewayId = ""
             self.allSensors = []
@@ -184,7 +204,7 @@ final class DemoViewModel: ObservableObject {
         runStep("connect:\(device.id)") { [weak self] in
             guard let self else { return }
             self.stopScan()
-            try await CoiliiotSenseSDK.connectToGateway(device.id)
+            try await CoiliiotSenseBLE.connectToGateway(device.id)
             self.connectedGatewayId = device.id
             self.log("Connected to gateway \(abbreviateId(device.id)) — enter WiFi credentials to continue.")
         }
@@ -193,7 +213,7 @@ final class DemoViewModel: ObservableObject {
     func disconnectFromDevice(_ deviceId: String) {
         runStep("disconnect:\(deviceId)") { [weak self] in
             guard let self else { return }
-            CoiliiotSenseSDK.disconnectFromGateway(deviceId)
+            CoiliiotSenseBLE.disconnectFromGateway(deviceId)
             self.connectedGatewayId = nil
             // Gone from the list — reconnecting means scanning again,
             // since we no longer know this is still in range.
@@ -205,28 +225,44 @@ final class DemoViewModel: ObservableObject {
     func sendCredentials() {
         runStep("sendCredentials") { [weak self] in
             guard let self, let gatewayBeingProvisioned = self.connectedGatewayId else { return }
-            try await CoiliiotSenseSDK.sendWifiCredentials(
-                gatewayBeingProvisioned,
-                ssid: self.ssid,
-                password: self.wifiPassword,
-                onProgress: { [weak self] stage in
-                    Task { @MainActor in
-                        guard let self else { return }
-                        self.log("Provisioning: \(stage)")
-                        if stage == .ok || stage == .serverFail {
-                            // The BLE connection is gone either way — ok
-                            // means the gateway deinitializes BLE after
-                            // success, serverFail means it's rebooting.
-                            // Either way the scan entry is now stale.
-                            self.scannedDevices.removeAll { $0.id == gatewayBeingProvisioned }
-                        }
-                        if stage == .serverFail {
-                            self.connectedGatewayId = nil
+            do {
+                try await CoiliiotSenseBLE.sendWifiCredentials(
+                    gatewayBeingProvisioned,
+                    ssid: self.ssid,
+                    password: self.wifiPassword,
+                    // Coiliiot's staging firmware needs the signed-in user's id
+                    // here. Custom firmware needs one only if it was built to use it.
+                    accountId: try CoiliiotSenseCloud.getCurrentUserId(),
+                    onProgress: { [weak self] stage in
+                        Task { @MainActor in
+                            guard let self else { return }
+                            self.log("Provisioning: \(stage)")
+                            if stage == .ok || stage == .serverFail {
+                                // The BLE connection is gone either way — ok
+                                // means the gateway deinitializes BLE after
+                                // success, serverFail means it's rebooting.
+                                // Either way the scan entry is now stale.
+                                self.scannedDevices.removeAll { $0.id == gatewayBeingProvisioned }
+                            }
+                            if stage == .serverFail {
+                                self.connectedGatewayId = nil
+                            }
                         }
                     }
-                }
-            )
-            self.log("Gateway \(abbreviateId(gatewayBeingProvisioned)) provisioned and reached the cloud")
+                )
+            } catch SenseBleError.provisioningUnconfirmed {
+                // The Bluetooth link dropped (or no answer came) after the
+                // gateway got the WiFi details. Setup may still have worked,
+                // so offer the register step anyway.
+                self.log("Gateway \(abbreviateId(gatewayBeingProvisioned)) got the WiFi details, but its answer didn't arrive over Bluetooth. Setup may still have worked: try registering it.")
+                self.scannedDevices.removeAll { $0.id == gatewayBeingProvisioned }
+                self.gatewayId = gatewayBeingProvisioned
+                self.connectedGatewayId = nil
+                self.setupUnconfirmed = true
+                return
+            }
+            self.setupUnconfirmed = false
+            self.log("Gateway \(abbreviateId(gatewayBeingProvisioned)) set up and reached its cloud")
             self.gatewayId = gatewayBeingProvisioned
             self.connectedGatewayId = nil // done — hide the WiFi form's editable state again
             // On a .wifiFail rejection, runStep's catch logs the error and
@@ -240,10 +276,10 @@ final class DemoViewModel: ObservableObject {
     func registerGateway() {
         runStep("registerGateway") { [weak self] in
             guard let self else { return }
-            let gateway = try await CoiliiotSenseSDK.registerGateway(self.gatewayId)
+            let gateway = try await CoiliiotSenseCloud.registerGateway(self.gatewayId)
             self.activeGatewayId = gateway.gateway_id
             self.log("Gateway \(abbreviateId(gateway.gateway_id)) registered (model \(gateway.model))")
-            self.stopListeningForSensors = try CoiliiotSenseSDK.listenForSensors(gateway.gateway_id) { [weak self] sensors in
+            self.stopListeningForSensors = try CoiliiotSenseCloud.listenForSensors(gateway.gateway_id) { [weak self] sensors in
                 Task { @MainActor in self?.allSensors = sensors }
             }
         }
@@ -254,7 +290,7 @@ final class DemoViewModel: ObservableObject {
             guard let self else { return }
             self.stopListeningForSensors?()
             self.stopListeningForSensors = nil
-            try await CoiliiotSenseSDK.removeGateway(self.activeGatewayId)
+            try await CoiliiotSenseCloud.removeGateway(self.activeGatewayId)
             self.log("Gateway \(abbreviateId(self.activeGatewayId)) removed")
             self.activeGatewayId = ""
             self.gatewayId = ""
@@ -266,7 +302,7 @@ final class DemoViewModel: ObservableObject {
     func claimSensor(_ sensorId: String) {
         runStep("claim:\(sensorId)") { [weak self] in
             guard let self else { return }
-            try await CoiliiotSenseSDK.registerSensor(gatewayId: self.activeGatewayId, sensorId: sensorId)
+            try await CoiliiotSenseCloud.registerSensor(gatewayId: self.activeGatewayId, sensorId: sensorId)
             self.log("Sensor \(abbreviateId(sensorId)) claimed")
         }
     }
@@ -274,7 +310,7 @@ final class DemoViewModel: ObservableObject {
     func unclaimSensor(_ sensorId: String) {
         runStep("unclaim:\(sensorId)") { [weak self] in
             guard let self else { return }
-            try await CoiliiotSenseSDK.unregisterSensor(gatewayId: self.activeGatewayId, sensorId: sensorId)
+            try await CoiliiotSenseCloud.unregisterSensor(gatewayId: self.activeGatewayId, sensorId: sensorId)
             self.log("Sensor \(abbreviateId(sensorId)) unclaimed")
             self.sensorReadings.removeValue(forKey: sensorId)
         }
@@ -283,7 +319,7 @@ final class DemoViewModel: ObservableObject {
     func readLatest(_ sensorId: String) {
         runStep("readLatest:\(sensorId)") { [weak self] in
             guard let self else { return }
-            let data = try await CoiliiotSenseSDK.getLatestSensorData(gatewayId: self.activeGatewayId, sensorId: sensorId)
+            let data = try await CoiliiotSenseCloud.getLatestSensorData(gatewayId: self.activeGatewayId, sensorId: sensorId)
             self.sensorReadings[sensorId] = data
             self.log("Latest reading for \(abbreviateId(sensorId)): \(data.current_data)")
         }

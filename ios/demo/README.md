@@ -1,15 +1,15 @@
 # Coiliiot Sense SDK Demo (iOS)
 
-A minimal native iOS app demonstrating `CoiliiotSenseSDK` end to end: sign
-in → scan → provision a gateway over BLE → register it → claim a sensor →
-read its latest data. This targets Coiliiot's **staging** sandbox
+A minimal native iOS app demonstrating both parts of the SDK end to end:
+sign in → scan → provision a gateway over BLE (`CoiliiotSenseBLE`) →
+register it → claim a sensor → read its latest data (`CoiliiotSenseCloud`). This targets Coiliiot's **staging** sandbox
 (`coiliiot-sense-staging`), not production — nothing here touches real
 customer data. Same flow as the React Native and Android demos in
 [`sense-sdk-kit/react-native/demo`](../../react-native/demo) and
 [`sense-sdk-kit/android/demo`](../../android/demo), rebuilt natively in
 SwiftUI.
 
-All the actual logic lives in the SDK (`../sdk`); this app is a thin
+All the actual logic lives in the SDK (`../sdk-ble`, `../sdk-cloud`); this app is a thin
 SwiftUI wrapper around its functions —
 [`DemoViewModel.swift`](SenseSDKDemo/DemoViewModel.swift) holds the state
 and calls the SDK, and
@@ -18,13 +18,25 @@ mirroring the other two demos' structure/interaction model (per-action
 busy state, per-row status, a separate "claimed sensors" section with a
 cached last-read display) fairly closely, not just their feature list.
 
+The demo uses both parts of the SDK. **It starts with sign-in**: the
+demo gateways run Coiliiot's staging firmware, and that firmware needs the
+signed-in user's account ID along with the WiFi details. Each step on the
+screen says which part it uses: sign-in, register and the sensor steps are
+the Cloud part; scan and send WiFi details are the Bluetooth part. The
+sandbox config in the code is only used by the Cloud part.
+
+The Bluetooth part doesn't need the Cloud part. An app for custom firmware
+that talks to your own cloud can use `CoiliiotSenseBLE` alone, with no
+Coiliiot account.
+
 ## Setup
 
 Open `SenseSDKDemo.xcodeproj` in Xcode. The SDK is referenced directly
-from `../sdk/CoiliiotSenseSDK.xcframework` — already wired up as a
-framework dependency, nothing to install separately, and no other
+from `../sdk-ble/CoiliiotSenseBLE.xcframework` and
+`../sdk-cloud/CoiliiotSenseCloud.xcframework` — already wired up as
+framework dependencies, nothing to install separately, and no other
 package (Firebase included) needs to be added: it's compiled into the
-`.xcframework` already.
+Cloud `.xcframework` already.
 
 If you ever need to regenerate the Xcode project — e.g. after changing
 `project.yml` — this repo doesn't require it for a normal build, but the
@@ -60,7 +72,7 @@ contact Coiliiot to have it OTA'd to staging firmware first.
 Tapping "Scan for Gateways" triggers iOS's Bluetooth permission prompt —
 this happens automatically the first time the app touches CoreBluetooth,
 as long as `Info.plist` declares `NSBluetoothAlwaysUsageDescription`
-(already set here). See [`../sdk/README.md`](../sdk/README.md)'s "Why
+(already set here). See [`../sdk-cloud/README.md`](../sdk-cloud/README.md)'s "Why
 `scanForGateways()` doesn't need a permission request call" for how this
 differs from Android.
 

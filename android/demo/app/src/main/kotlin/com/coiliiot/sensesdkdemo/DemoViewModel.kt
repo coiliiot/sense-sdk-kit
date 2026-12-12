@@ -9,11 +9,14 @@ import androidx.lifecycle.viewModelScope
 import com.coiliiot.sensesdk.DiscoveredGateway
 import com.coiliiot.sensesdk.LatestSensorData
 import com.coiliiot.sensesdk.ProvisioningStage
+import com.coiliiot.sensesdk.ProvisioningUnconfirmedException
 import com.coiliiot.sensesdk.SdkSensor
+import com.coiliiot.sensesdk.SenseBle
 import com.coiliiot.sensesdk.SenseSdk
 import com.coiliiot.sensesdk.SenseSdkConfig
 import com.coiliiot.sensesdk.connectToGateway
 import com.coiliiot.sensesdk.disconnectFromGateway
+import com.coiliiot.sensesdk.getCurrentUserId
 import com.coiliiot.sensesdk.getLatestSensorData
 import com.coiliiot.sensesdk.listenForGateways
 import com.coiliiot.sensesdk.listenForSensors
@@ -36,6 +39,15 @@ import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.launch
 
+// Only the Cloud part uses this. The Bluetooth part needs no
+// configuration.
+//
+// The demo starts with signing in because the gateways it is meant for run
+// Coiliiot's staging firmware, which needs the signed-in user's id along
+// with the WiFi credentials. The Bluetooth part itself does not need the
+// Cloud part: an app for custom firmware can use coiliiot-sense-ble alone, with
+// no account.
+//
 // Coiliiot-provided sandbox config for coiliiot-sense-staging. Not a
 // secret — a Firebase Web config, meaningless without a signed-in test
 // account, which is what actually gates access (see the Firestore/RTDB
@@ -93,6 +105,10 @@ class DemoViewModel(application: Application) : AndroidViewModel(application) {
     var gatewayId by mutableStateOf(""); private set
     var activeGatewayId by mutableStateOf(""); private set
 
+    // The gateway got the WiFi details but its answer never arrived over
+    // Bluetooth, so setup may or may not have worked.
+    var setupUnconfirmed by mutableStateOf(false); private set
+
     var allSensors by mutableStateOf(listOf<SdkSensor>()); private set
     val unregisteredSensors get() = allSensors.filter { !it.is_registered }
     val registeredSensors get() = allSensors.filter { it.is_registered }
@@ -119,9 +135,12 @@ class DemoViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     init {
+        // The two parts are set up separately: SenseBle for Bluetooth,
+        // SenseSdk for the cloud.
+        SenseBle.init(application.applicationContext)
         SenseSdk.init(application.applicationContext, SDK_CONFIG)
         ready = true
-        log("SDK initialized against coiliiot-sense-staging")
+        log("Cloud part initialized against coiliiot-sense-staging")
     }
 
     private fun runStep(key: String, action: suspend () -> Unit) {
@@ -188,13 +207,17 @@ class DemoViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun signOut() = runStep("signOut") {
+        // The Bluetooth steps are hidden while signed out, so end them too.
+        stopScan()
+        connectedGatewayId?.let { runCatching { disconnectFromGateway(it) } }
+        connectedGatewayId = null
+        scannedDevices = emptyList()
         sdkSignOut()
         stopListeningForGateways?.invoke()
         stopListeningForGateways = null
         stopListeningForSensors?.invoke()
         stopListeningForSensors = null
         signedIn = false
-        connectedGatewayId = null
         gatewayId = ""
         activeGatewayId = ""
         allSensors = emptyList()
@@ -220,20 +243,43 @@ class DemoViewModel(application: Application) : AndroidViewModel(application) {
 
     fun sendCredentials() = runStep("sendCredentials") {
         val gatewayBeingProvisioned = connectedGatewayId ?: return@runStep
-        sendWifiCredentials(gatewayBeingProvisioned, ssid, wifiPassword) { stage ->
-            log("Provisioning: $stage")
-            if (stage == ProvisioningStage.OK || stage == ProvisioningStage.SERVER_FAIL) {
-                // The BLE connection is gone either way — OK means the
-                // gateway deinitializes BLE after success, SERVER_FAIL
-                // means it's rebooting. Either way the scan entry is now
-                // stale.
-                scannedDevices = scannedDevices.filter { it.id != gatewayBeingProvisioned }
+        try {
+            sendWifiCredentials(
+                gatewayBeingProvisioned,
+                ssid,
+                wifiPassword,
+                // Coiliiot's staging firmware needs the signed-in user's id
+                // here. Custom firmware needs one only if it was built to use it.
+                accountId = getCurrentUserId(),
+            ) { stage ->
+                log("Provisioning: $stage")
+                if (stage == ProvisioningStage.OK || stage == ProvisioningStage.SERVER_FAIL) {
+                    // The BLE connection is gone either way — OK means the
+                    // gateway deinitializes BLE after success, SERVER_FAIL
+                    // means it's rebooting. Either way the scan entry is now
+                    // stale.
+                    scannedDevices = scannedDevices.filter { it.id != gatewayBeingProvisioned }
+                }
+                if (stage == ProvisioningStage.SERVER_FAIL) {
+                    connectedGatewayId = null
+                }
             }
-            if (stage == ProvisioningStage.SERVER_FAIL) {
-                connectedGatewayId = null
-            }
+        } catch (e: ProvisioningUnconfirmedException) {
+            // The Bluetooth link dropped (or no answer came) after the
+            // gateway got the WiFi details. Setup may still have worked, so
+            // offer the register step anyway.
+            log(
+                "Gateway ${abbreviateId(gatewayBeingProvisioned)} got the WiFi details, but its answer didn't " +
+                    "arrive over Bluetooth. Setup may still have worked: try registering it.",
+            )
+            scannedDevices = scannedDevices.filter { it.id != gatewayBeingProvisioned }
+            gatewayId = gatewayBeingProvisioned
+            connectedGatewayId = null
+            setupUnconfirmed = true
+            return@runStep
         }
-        log("Gateway ${abbreviateId(gatewayBeingProvisioned)} provisioned and reached the cloud")
+        setupUnconfirmed = false
+        log("Gateway ${abbreviateId(gatewayBeingProvisioned)} set up and reached its cloud")
         gatewayId = gatewayBeingProvisioned
         connectedGatewayId = null // done — hide the WiFi form's editable state again
         // On a WIFI_FAIL rejection, runStep's catch logs the error and we

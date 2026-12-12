@@ -1,4 +1,5 @@
-import CoiliiotSenseSDK
+import CoiliiotSenseBLE
+import CoiliiotSenseCloud
 import SwiftUI
 
 private let doneGreen = Color(red: 0.086, green: 0.639, blue: 0.290)
@@ -13,12 +14,12 @@ struct ContentView: View {
             VStack(alignment: .leading, spacing: 12) {
                 Text("Coiliiot Sense SDK Demo")
                     .font(.title2.bold())
-                Text(viewModel.ready ? "SDK ready — coiliiot-sense-staging" : "Initializing…")
+                Text(viewModel.ready ? "Cloud part ready — coiliiot-sense-staging" : "Initializing the cloud part…")
                     .font(.footnote)
                     .foregroundColor(.secondary)
 
                 if !viewModel.signedIn {
-                    Section(title: "1. Sign in") {
+                    Section(title: "1. Sign in", part: .cloud) {
                         TextField("Email", text: $viewModel.email)
                             .textInputAutocapitalization(.never)
                             .textFieldStyle(.roundedBorder)
@@ -32,7 +33,7 @@ struct ContentView: View {
                         )
                     }
                 } else {
-                    Section(title: "Signed in", done: true) {
+                    Section(title: "1. Signed in", part: .cloud, done: true) {
                         DemoButton(
                             "Sign Out",
                             enabled: !viewModel.busy,
@@ -42,7 +43,8 @@ struct ContentView: View {
                     }
 
                     Section(
-                        title: "2. Scan for a gateway over BLE",
+                        title: "2. Scan for a gateway",
+                        part: .bluetooth,
                         done: viewModel.connectedGatewayId != nil || !viewModel.gatewayId.isEmpty
                     ) {
                         if viewModel.scanning {
@@ -65,6 +67,7 @@ struct ContentView: View {
                     if viewModel.connectedGatewayId != nil || !viewModel.gatewayId.isEmpty {
                         Section(
                             title: "3. Send WiFi credentials",
+                            part: .bluetooth,
                             done: viewModel.connectedGatewayId == nil && !viewModel.gatewayId.isEmpty
                         ) {
                             Hint(
@@ -88,8 +91,11 @@ struct ContentView: View {
                     }
 
                     if !viewModel.gatewayId.isEmpty {
-                        Section(title: "4. Register the gateway to your account", done: !viewModel.activeGatewayId.isEmpty) {
+                        Section(title: "4. Register the gateway to your account", part: .cloud, done: !viewModel.activeGatewayId.isEmpty) {
                             Hint("Gateway: \(abbreviateId(viewModel.gatewayId))")
+                            if viewModel.setupUnconfirmed && viewModel.activeGatewayId.isEmpty {
+                                Hint("The gateway didn't confirm its WiFi setup over Bluetooth, but it may have worked. Try registering. If that fails, scan and send the WiFi details again.")
+                            }
                             if viewModel.activeGatewayId.isEmpty {
                                 DemoButton(
                                     "Register Gateway",
@@ -109,7 +115,7 @@ struct ContentView: View {
                     }
 
                     if !viewModel.activeGatewayId.isEmpty {
-                        Section(title: "5. Claim a sensor", done: !viewModel.registeredSensors.isEmpty) {
+                        Section(title: "5. Claim a sensor", part: .cloud, done: !viewModel.registeredSensors.isEmpty) {
                             if viewModel.unregisteredSensors.isEmpty {
                                 Hint("No unclaimed sensors seen yet.")
                             } else {
@@ -119,7 +125,7 @@ struct ContentView: View {
                             }
                         }
 
-                        Section(title: "6. Your claimed sensors") {
+                        Section(title: "6. Your claimed sensors", part: .cloud) {
                             if viewModel.registeredSensors.isEmpty {
                                 Hint("No sensors claimed yet.")
                             } else {
@@ -230,8 +236,29 @@ private struct ClaimedSensorRow: View {
     }
 }
 
+// Which SDK part a step uses, shown under its title as a colored tag:
+// blue for Bluetooth, purple for Cloud (lighter shades in dark mode).
+private enum Part: String {
+    case bluetooth = "Bluetooth part · CoiliiotSenseBLE"
+    case cloud = "Cloud part · CoiliiotSenseCloud"
+
+    var color: Color {
+        switch self {
+        case .bluetooth:
+            return Color(UIColor { $0.userInterfaceStyle == .dark
+                ? UIColor(red: 0.220, green: 0.741, blue: 0.973, alpha: 1)
+                : UIColor(red: 0.012, green: 0.412, blue: 0.631, alpha: 1) })
+        case .cloud:
+            return Color(UIColor { $0.userInterfaceStyle == .dark
+                ? UIColor(red: 0.655, green: 0.545, blue: 0.980, alpha: 1)
+                : UIColor(red: 0.486, green: 0.227, blue: 0.929, alpha: 1) })
+        }
+    }
+}
+
 private struct Section<Content: View>: View {
     let title: String
+    var part: Part? = nil
     var done: Bool = false
     @ViewBuilder let content: Content
 
@@ -243,6 +270,14 @@ private struct Section<Content: View>: View {
                 if done {
                     Text("✓ Done").font(.caption.bold()).foregroundColor(doneGreen)
                 }
+            }
+            if let part {
+                Text(part.rawValue)
+                    .font(.caption.weight(.semibold))
+                    .foregroundColor(part.color)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 2)
+                    .overlay(Capsule().stroke(part.color, lineWidth: 1))
             }
             content
         }
@@ -291,3 +326,4 @@ private struct Hint: View {
         Text(text).font(.caption).foregroundColor(.secondary)
     }
 }
+

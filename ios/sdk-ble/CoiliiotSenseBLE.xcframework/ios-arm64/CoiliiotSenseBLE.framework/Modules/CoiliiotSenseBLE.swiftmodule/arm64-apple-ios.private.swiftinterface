@@ -1,0 +1,47 @@
+// swift-interface-format-version: 1.0
+// swift-compiler-version: Apple Swift version 6.4 effective-5.10 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)
+// swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -language-mode 5 -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name CoiliiotSenseBLE
+// swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.4
+import CoreBluetooth
+import Foundation
+import Swift
+import _Concurrency
+import _StringProcessing
+import _SwiftConcurrencyShims
+public enum ProvisioningStage {
+  case wifiOk, ok, wifiFail, serverFail
+  public static func == (a: CoiliiotSenseBLE::ProvisioningStage, b: CoiliiotSenseBLE::ProvisioningStage) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public struct DiscoveredGateway {
+  public let id: Swift::String
+  public let model: Swift::String
+  public let rssi: Swift::Int?
+}
+@discardableResult
+public func scanForGateways(names: [Swift::String]? = nil, onUpdate: @escaping ([CoiliiotSenseBLE::DiscoveredGateway]) -> Swift::Void, onError: ((any Swift::Error) -> Swift::Void)? = nil, onEnd: (() -> Swift::Void)? = nil) -> () -> Swift::Void
+public func connectToGateway(_ gatewayId: Swift::String) async throws
+public func disconnectFromGateway(_ gatewayId: Swift::String)
+public func sendWifiCredentials(_ gatewayId: Swift::String, ssid: Swift::String, password: Swift::String, accountId: Swift::String? = nil, onProgress: ((CoiliiotSenseBLE::ProvisioningStage) -> Swift::Void)? = nil) async throws
+public enum SenseBleError : Swift::Error, Foundation::LocalizedError {
+  case gatewayNotScanned(gatewayId: Swift::String)
+  case gatewayNotConnected(gatewayId: Swift::String)
+  case bluetoothUnavailable(state: Swift::String)
+  case bluetoothPermissionDenied
+  case scanFailed(underlying: any Swift::Error)
+  case connectTimedOut(gatewayId: Swift::String)
+  case connectionLost(gatewayId: Swift::String)
+  case serviceDiscoveryFailed(gatewayId: Swift::String)
+  case wifiCredentialsRejected
+  case gatewayReachedCloudFailed
+  case unexpectedProvisioningResult(Swift::String)
+  case provisioningUnconfirmed(gatewayId: Swift::String)
+  public var errorDescription: Swift::String? {
+    get
+  }
+}
+extension CoiliiotSenseBLE::ProvisioningStage : Swift::Equatable {}
+extension CoiliiotSenseBLE::ProvisioningStage : Swift::Hashable {}

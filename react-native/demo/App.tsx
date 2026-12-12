@@ -1,10 +1,20 @@
 /**
  * Coiliiot Sense SDK demo.
  *
- * Walks through the whole SDK surface in order: sign in, scan for a
- * gateway over BLE, connect, send WiFi credentials, register it to your
- * account, claim sensors it hears over RF, then read/unclaim them. See
- * README.md for setup.
+ * Uses both of the SDK's parts:
+ *
+ * - Bluetooth (`@coiliiot/sense-ble`): scan for a gateway, connect,
+ *   send WiFi credentials.
+ * - Cloud (`@coiliiot/sense-cloud`): sign in, register the gateway to
+ *   your account, claim sensors it hears over RF, then read/unclaim them.
+ *
+ * The demo starts with signing in because the gateways it is meant for run
+ * Coiliiot's staging firmware, which needs the signed-in user's id along
+ * with the WiFi credentials. The Bluetooth part itself does not need the
+ * Cloud part: an app for custom firmware can use `@coiliiot/sense-ble`
+ * alone, with no account.
+ *
+ * See README.md for setup.
  *
  * @format
  */
@@ -23,13 +33,19 @@ import {
 } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import {
-  initSdk,
-  signIn,
-  signOut,
   scanForGateways,
   connectToGateway,
   disconnectFromGateway,
   sendWifiCredentials,
+  ProvisioningStage,
+  ProvisioningUnconfirmedError,
+  DiscoveredGateway,
+} from '@coiliiot/sense-ble';
+import {
+  initSdk,
+  signIn,
+  signOut,
+  getCurrentUserId,
   registerGateway,
   removeGateway,
   listenForSensors,
@@ -37,15 +53,15 @@ import {
   registerSensor,
   unregisterSensor,
   getLatestSensorData,
-  ProvisioningStage,
-  DiscoveredGateway,
   SdkSensor,
   LatestSensorData,
-} from '@coiliiot/sense-sdk';
+} from '@coiliiot/sense-cloud';
 
-// Coiliiot-provided sandbox config for coiliiot-sense-staging. This is not
-// a secret — it's a Firebase Web config, meaningless without a signed-in
-// test account, which is what actually gates access (see the rules).
+// Only the Cloud part uses this: Coiliiot-provided sandbox config for
+// coiliiot-sense-staging. The Bluetooth part needs no configuration. This
+// is not a secret — it's a Firebase Web config, meaningless without a
+// signed-in test account, which is what actually gates access (see the
+// rules).
 const SDK_CONFIG = {
   apiKey: 'AIzaSyBHg5hFnWY6Ntr7eZ8AvZ5B1sQYazJJWQc',
   appId: '1:293291367046:ios:ed03125d577b01e8d88f07',
@@ -62,10 +78,14 @@ const abbreviateId = (id: string): string =>
 
 // Applied to every log line so error messages (which come straight from the
 // SDK and may embed a full, unabbreviated id) stay consistent with
-// everything else on screen, without needing to special-case every place an
-// error could mention one.
+// everything else on screen. Only id-like words are shortened: 12+ letters
+// and digits with at least one digit (gateway, sensor and account ids).
+// Ordinary words and emails are left whole.
 const abbreviateIdsInText = (text: string): string =>
-  text.replace(/\b[0-9A-Za-z]{9,}\b/g, match => abbreviateId(match));
+  text.replace(
+    /(?<![\w@.])(?=[0-9A-Za-z]*\d)[0-9A-Za-z]{12,}(?![\w@])/g,
+    match => abbreviateId(match),
+  );
 
 type Theme = {
   background: string;
@@ -76,6 +96,8 @@ type Theme = {
   errorText: string;
   doneText: string;
   connectingText: string;
+  bluetoothPart: string;
+  cloudPart: string;
 };
 
 const LIGHT_THEME: Theme = {
@@ -87,6 +109,8 @@ const LIGHT_THEME: Theme = {
   errorText: '#dc2626',
   doneText: '#16a34a',
   connectingText: '#b45309',
+  bluetoothPart: '#0369a1',
+  cloudPart: '#7c3aed',
 };
 
 const DARK_THEME: Theme = {
@@ -98,6 +122,8 @@ const DARK_THEME: Theme = {
   errorText: '#f87171',
   doneText: '#4ade80',
   connectingText: '#fbbf24',
+  bluetoothPart: '#38bdf8',
+  cloudPart: '#a78bfa',
 };
 
 const useTheme = (): Theme =>
@@ -124,10 +150,13 @@ function useLog() {
 
 function Section({
   title,
+  part,
   done,
   children,
 }: {
   title: string;
+  // Which SDK part this step uses, shown under the title.
+  part?: 'Bluetooth' | 'Cloud';
   done?: boolean;
   children: React.ReactNode;
 }) {
@@ -150,6 +179,24 @@ function Section({
           </Text>
         ) : null}
       </View>
+      {part ? (
+        // Blue tag for the Bluetooth part, purple for the Cloud part.
+        <Text
+          style={[
+            styles.partLabel,
+            {
+              color:
+                part === 'Bluetooth' ? theme.bluetoothPart : theme.cloudPart,
+              borderColor:
+                part === 'Bluetooth' ? theme.bluetoothPart : theme.cloudPart,
+            },
+          ]}
+        >
+          {part === 'Bluetooth'
+            ? 'Bluetooth part · @coiliiot/sense-ble'
+            : 'Cloud part · @coiliiot/sense-cloud'}
+        </Text>
+      ) : null}
       {children}
     </View>
   );
@@ -224,6 +271,9 @@ function App() {
 
   const [gatewayId, setGatewayId] = useState(''); // known once connected/provisioned; never hand-typed
   const [activeGatewayId, setActiveGatewayId] = useState('');
+  // The gateway got the WiFi details but its answer never arrived over
+  // Bluetooth, so setup may or may not have worked.
+  const [setupUnconfirmed, setSetupUnconfirmed] = useState(false);
 
   const [allSensors, setAllSensors] = useState<SdkSensor[]>([]);
   const unregisteredSensors = allSensors.filter(s => !s.is_registered);
@@ -337,9 +387,15 @@ function App() {
 
   const handleSignOut = () =>
     runStep('signOut', async () => {
+      // The Bluetooth steps are hidden while signed out, so end them too.
+      handleStopScan();
+      if (connectedGatewayId) {
+        await disconnectFromGateway(connectedGatewayId).catch(() => {});
+        setConnectedGatewayId(null);
+      }
+      setScannedDevices([]);
       await signOut();
       setSignedIn(false);
-      setConnectedGatewayId(null);
       setGatewayId('');
       setActiveGatewayId('');
       setAllSensors([]);
@@ -375,26 +431,51 @@ function App() {
         return;
       }
       const gatewayBeingProvisioned = connectedGatewayId;
-      await sendWifiCredentials(gatewayBeingProvisioned, ssid, wifiPassword, {
-        onProgress: (stage: ProvisioningStage) => {
-          log(`Provisioning: ${stage}`);
-          if (stage === 'ok' || stage === 'server_fail') {
-            // The BLE connection is gone either way — "ok" means the
-            // gateway deinitializes BLE after success, "server_fail" means
-            // it's rebooting. Either way the scan entry is now stale.
-            setScannedDevices(prev =>
-              prev.filter(d => d.id !== gatewayBeingProvisioned),
-            );
-          }
-          if (stage === 'server_fail') {
-            setConnectedGatewayId(null);
-          }
-        },
-      });
+      try {
+        await sendWifiCredentials(gatewayBeingProvisioned, ssid, wifiPassword, {
+          // Coiliiot's staging firmware needs the signed-in user's id here.
+          // Custom firmware needs one only if it was built to use it.
+          accountId: getCurrentUserId(),
+          onProgress: (stage: ProvisioningStage) => {
+            log(`Provisioning: ${stage}`);
+            if (stage === 'ok' || stage === 'server_fail') {
+              // The BLE connection is gone either way — "ok" means the
+              // gateway deinitializes BLE after success, "server_fail" means
+              // it's rebooting. Either way the scan entry is now stale.
+              setScannedDevices(prev =>
+                prev.filter(d => d.id !== gatewayBeingProvisioned),
+              );
+            }
+            if (stage === 'server_fail') {
+              setConnectedGatewayId(null);
+            }
+          },
+        });
+      } catch (err) {
+        if (!(err instanceof ProvisioningUnconfirmedError)) {
+          throw err;
+        }
+        // The Bluetooth link dropped (or no answer came) after the gateway
+        // got the WiFi details. Setup may still have worked, so offer the
+        // register step anyway.
+        log(
+          `Gateway ${abbreviateId(
+            gatewayBeingProvisioned,
+          )} got the WiFi details, but its answer didn't arrive over Bluetooth. Setup may still have worked: try registering it.`,
+        );
+        setScannedDevices(prev =>
+          prev.filter(d => d.id !== gatewayBeingProvisioned),
+        );
+        setGatewayId(gatewayBeingProvisioned);
+        setConnectedGatewayId(null);
+        setSetupUnconfirmed(true);
+        return;
+      }
+      setSetupUnconfirmed(false);
       log(
         `Gateway ${abbreviateId(
           gatewayBeingProvisioned,
-        )} provisioned and reached the cloud`,
+        )} set up and reached its cloud`,
       );
       setGatewayId(gatewayBeingProvisioned);
       setConnectedGatewayId(null); // done — hide the WiFi form again
@@ -466,11 +547,13 @@ function App() {
             Coiliiot Sense SDK Demo
           </Text>
           <Text style={[styles.subtitle, { color: theme.subtext }]}>
-            {ready ? 'SDK ready — coiliiot-sense-staging' : 'Initializing…'}
+            {ready
+              ? 'Cloud part ready — coiliiot-sense-staging'
+              : 'Initializing the cloud part…'}
           </Text>
 
           {!signedIn ? (
-            <Section title="1. Sign in">
+            <Section title="1. Sign in" part="Cloud">
               <ThemedInput
                 value={email}
                 onChangeText={setEmail}
@@ -492,7 +575,7 @@ function App() {
             </Section>
           ) : (
             <>
-              <Section title="Signed in" done>
+              <Section title="1. Signed in" part="Cloud" done>
                 <Button
                   title="Sign Out"
                   onPress={handleSignOut}
@@ -502,7 +585,8 @@ function App() {
               </Section>
 
               <Section
-                title="2. Scan for a gateway over BLE"
+                title="2. Scan for a gateway"
+                part="Bluetooth"
                 done={!!connectedGatewayId || !!gatewayId}
               >
                 {scanning ? (
@@ -583,6 +667,7 @@ function App() {
               {connectedGatewayId || gatewayId ? (
                 <Section
                   title="3. Send WiFi credentials"
+                  part="Bluetooth"
                   done={!connectedGatewayId && !!gatewayId}
                 >
                   <Hint>
@@ -619,9 +704,17 @@ function App() {
               {gatewayId ? (
                 <Section
                   title="4. Register the gateway to your account"
+                  part="Cloud"
                   done={!!activeGatewayId}
                 >
                   <Hint>Gateway: {abbreviateId(gatewayId)}</Hint>
+                  {setupUnconfirmed && !activeGatewayId ? (
+                    <Hint>
+                      The gateway didn't confirm its WiFi setup over Bluetooth,
+                      but it may have worked. Try registering. If that fails,
+                      scan and send the WiFi details again.
+                    </Hint>
+                  ) : null}
                   {activeGatewayId ? (
                     <Button
                       title="Remove Gateway"
@@ -644,6 +737,7 @@ function App() {
                 <>
                   <Section
                     title="5. Claim a sensor"
+                    part="Cloud"
                     done={registeredSensors.length > 0}
                   >
                     {unregisteredSensors.length === 0 ? (
@@ -666,7 +760,7 @@ function App() {
                     )}
                   </Section>
 
-                  <Section title="6. Your claimed sensors">
+                  <Section title="6. Your claimed sensors" part="Cloud">
                     {registeredSensors.length === 0 ? (
                       <Hint>No sensors claimed yet.</Hint>
                     ) : (
@@ -754,6 +848,17 @@ const styles = StyleSheet.create({
   container: { padding: 16, gap: 12 },
   title: { fontSize: 20, fontWeight: '700' },
   subtitle: { fontSize: 13, marginBottom: 8 },
+  partLabel: {
+    alignSelf: 'flex-start',
+    fontSize: 12,
+    fontWeight: '600',
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    overflow: 'hidden',
+    marginBottom: 6,
+  },
   section: {
     borderWidth: StyleSheet.hairlineWidth,
     borderRadius: 8,

@@ -34,5 +34,16 @@ target 'SenseSDKDemo' do
       :mac_catalyst_enabled => false,
       # :ccache_enabled => true
     )
+
+    # Some Firebase/gRPC pods still ask for iOS 9–12, which newer Xcode
+    # refuses ("supported range is 15.0 to ..."). Raise every pod to the
+    # app's own minimum.
+    installer.pods_project.targets.each do |t|
+      t.build_configurations.each do |c|
+        if c.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < 15.1
+          c.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1'
+        end
+      end
+    end
   end
 end

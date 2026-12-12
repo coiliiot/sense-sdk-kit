@@ -1,0 +1,2718 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "CoiliiotSenseCloud",
+    "printedName": "CoiliiotSenseCloud",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "FirebaseAuth",
+        "printedName": "FirebaseAuth",
+        "declKind": "Import",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "ImplementationOnly"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "SdkUser",
+        "printedName": "SdkUser",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "uid",
+            "printedName": "uid",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud7SdkUserV3uidSSvp",
+            "mangledName": "$s18CoiliiotSenseCloud7SdkUserV3uidSSvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud7SdkUserV3uidSSvg",
+                "mangledName": "$s18CoiliiotSenseCloud7SdkUserV3uidSSvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "email",
+            "printedName": "email",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud7SdkUserV5emailSSSgvp",
+            "mangledName": "$s18CoiliiotSenseCloud7SdkUserV5emailSSSgvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud7SdkUserV5emailSSSgvg",
+                "mangledName": "$s18CoiliiotSenseCloud7SdkUserV5emailSSSgvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:18CoiliiotSenseCloud7SdkUserV",
+        "mangledName": "$s18CoiliiotSenseCloud7SdkUserV",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "Function",
+        "name": "signIn",
+        "printedName": "signIn(email:password:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SdkUser",
+            "printedName": "CoiliiotSenseCloud.SdkUser",
+            "usr": "s:18CoiliiotSenseCloud7SdkUserV"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:18CoiliiotSenseCloud6signIn5email8passwordAA7SdkUserVSS_SStYaKF",
+        "mangledName": "$s18CoiliiotSenseCloud6signIn5email8passwordAA7SdkUserVSS_SStYaKF",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "throwing": true,
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "signOut",
+        "printedName": "signOut()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:18CoiliiotSenseCloud7signOutyyKF",
+        "mangledName": "$s18CoiliiotSenseCloud7signOutyyKF",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "throwing": true,
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "onAuthStateChanged",
+        "printedName": "onAuthStateChanged(callback:)",
+        "children": [
+          {
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "() -> ()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ]
+          },
+          {
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "(CoiliiotSenseCloud.SdkUser?) -> ()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "CoiliiotSenseCloud.SdkUser?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SdkUser",
+                    "printedName": "CoiliiotSenseCloud.SdkUser",
+                    "usr": "s:18CoiliiotSenseCloud7SdkUserV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ]
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:18CoiliiotSenseCloud18onAuthStateChanged8callbackyycyAA7SdkUserVSgc_tKF",
+        "mangledName": "$s18CoiliiotSenseCloud18onAuthStateChanged8callbackyycyAA7SdkUserVSgc_tKF",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "throwing": true,
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "getCurrentUserId",
+        "printedName": "getCurrentUserId()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:18CoiliiotSenseCloud16getCurrentUserIdSSyKF",
+        "mangledName": "$s18CoiliiotSenseCloud16getCurrentUserIdSSyKF",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "throwing": true,
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Import",
+        "name": "FirebaseDatabase",
+        "printedName": "FirebaseDatabase",
+        "declKind": "Import",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "ImplementationOnly"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "FirebaseFirestore",
+        "printedName": "FirebaseFirestore",
+        "declKind": "Import",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "ImplementationOnly"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "CoiliiotSenseCloud"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "SdkGateway",
+        "printedName": "SdkGateway",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "gateway_id",
+            "printedName": "gateway_id",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud10SdkGatewayV10gateway_idSSvp",
+            "mangledName": "$s18CoiliiotSenseCloud10SdkGatewayV10gateway_idSSvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud10SdkGatewayV10gateway_idSSvg",
+                "mangledName": "$s18CoiliiotSenseCloud10SdkGatewayV10gateway_idSSvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "user_id",
+            "printedName": "user_id",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud10SdkGatewayV7user_idSSvp",
+            "mangledName": "$s18CoiliiotSenseCloud10SdkGatewayV7user_idSSvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud10SdkGatewayV7user_idSSvg",
+                "mangledName": "$s18CoiliiotSenseCloud10SdkGatewayV7user_idSSvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "nickname",
+            "printedName": "nickname",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud10SdkGatewayV8nicknameSSvp",
+            "mangledName": "$s18CoiliiotSenseCloud10SdkGatewayV8nicknameSSvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud10SdkGatewayV8nicknameSSvg",
+                "mangledName": "$s18CoiliiotSenseCloud10SdkGatewayV8nicknameSSvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "model",
+            "printedName": "model",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud10SdkGatewayV5modelSSvp",
+            "mangledName": "$s18CoiliiotSenseCloud10SdkGatewayV5modelSSvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud10SdkGatewayV5modelSSvg",
+                "mangledName": "$s18CoiliiotSenseCloud10SdkGatewayV5modelSSvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "created_at",
+            "printedName": "created_at",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud10SdkGatewayV10created_atSSvp",
+            "mangledName": "$s18CoiliiotSenseCloud10SdkGatewayV10created_atSSvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud10SdkGatewayV10created_atSSvg",
+                "mangledName": "$s18CoiliiotSenseCloud10SdkGatewayV10created_atSSvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "last_seen",
+            "printedName": "last_seen",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int64",
+                "printedName": "Swift.Int64",
+                "usr": "s:s5Int64V"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud10SdkGatewayV9last_seens5Int64Vvp",
+            "mangledName": "$s18CoiliiotSenseCloud10SdkGatewayV9last_seens5Int64Vvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int64",
+                    "printedName": "Swift.Int64",
+                    "usr": "s:s5Int64V"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud10SdkGatewayV9last_seens5Int64Vvg",
+                "mangledName": "$s18CoiliiotSenseCloud10SdkGatewayV9last_seens5Int64Vvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:18CoiliiotSenseCloud10SdkGatewayV",
+        "mangledName": "$s18CoiliiotSenseCloud10SdkGatewayV",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "LatestSensorData",
+        "printedName": "LatestSensorData",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "last_seen",
+            "printedName": "last_seen",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int64",
+                "printedName": "Swift.Int64",
+                "usr": "s:s5Int64V"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud16LatestSensorDataV9last_seens5Int64Vvp",
+            "mangledName": "$s18CoiliiotSenseCloud16LatestSensorDataV9last_seens5Int64Vvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int64",
+                    "printedName": "Swift.Int64",
+                    "usr": "s:s5Int64V"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud16LatestSensorDataV9last_seens5Int64Vvg",
+                "mangledName": "$s18CoiliiotSenseCloud16LatestSensorDataV9last_seens5Int64Vvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "current_data",
+            "printedName": "current_data",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.String : Swift.Double]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:SD"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud16LatestSensorDataV12current_dataSDySSSdGvp",
+            "mangledName": "$s18CoiliiotSenseCloud16LatestSensorDataV12current_dataSDySSSdGvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Dictionary",
+                    "printedName": "[Swift.String : Swift.Double]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:SD"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud16LatestSensorDataV12current_dataSDySSSdGvg",
+                "mangledName": "$s18CoiliiotSenseCloud16LatestSensorDataV12current_dataSDySSSdGvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "rssi",
+            "printedName": "rssi",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud16LatestSensorDataV4rssiSdSgvp",
+            "mangledName": "$s18CoiliiotSenseCloud16LatestSensorDataV4rssiSdSgvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud16LatestSensorDataV4rssiSdSgvg",
+                "mangledName": "$s18CoiliiotSenseCloud16LatestSensorDataV4rssiSdSgvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "battery",
+            "printedName": "battery",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud16LatestSensorDataV7batterySdSgvp",
+            "mangledName": "$s18CoiliiotSenseCloud16LatestSensorDataV7batterySdSgvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud16LatestSensorDataV7batterySdSgvg",
+                "mangledName": "$s18CoiliiotSenseCloud16LatestSensorDataV7batterySdSgvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:18CoiliiotSenseCloud16LatestSensorDataV",
+        "mangledName": "$s18CoiliiotSenseCloud16LatestSensorDataV",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "SdkSensor",
+        "printedName": "SdkSensor",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "sensor_id",
+            "printedName": "sensor_id",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud9SdkSensorV9sensor_idSSvp",
+            "mangledName": "$s18CoiliiotSenseCloud9SdkSensorV9sensor_idSSvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud9SdkSensorV9sensor_idSSvg",
+                "mangledName": "$s18CoiliiotSenseCloud9SdkSensorV9sensor_idSSvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "model",
+            "printedName": "model",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud9SdkSensorV5modelSSSgvp",
+            "mangledName": "$s18CoiliiotSenseCloud9SdkSensorV5modelSSSgvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud9SdkSensorV5modelSSSgvg",
+                "mangledName": "$s18CoiliiotSenseCloud9SdkSensorV5modelSSSgvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "is_registered",
+            "printedName": "is_registered",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud9SdkSensorV13is_registeredSbvp",
+            "mangledName": "$s18CoiliiotSenseCloud9SdkSensorV13is_registeredSbvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud9SdkSensorV13is_registeredSbvg",
+                "mangledName": "$s18CoiliiotSenseCloud9SdkSensorV13is_registeredSbvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "last_seen",
+            "printedName": "last_seen",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int64",
+                "printedName": "Swift.Int64",
+                "usr": "s:s5Int64V"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud9SdkSensorV9last_seens5Int64Vvp",
+            "mangledName": "$s18CoiliiotSenseCloud9SdkSensorV9last_seens5Int64Vvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int64",
+                    "printedName": "Swift.Int64",
+                    "usr": "s:s5Int64V"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud9SdkSensorV9last_seens5Int64Vvg",
+                "mangledName": "$s18CoiliiotSenseCloud9SdkSensorV9last_seens5Int64Vvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "current_data",
+            "printedName": "current_data",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.String : Swift.Double]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:SD"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud9SdkSensorV12current_dataSDySSSdGvp",
+            "mangledName": "$s18CoiliiotSenseCloud9SdkSensorV12current_dataSDySSSdGvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Dictionary",
+                    "printedName": "[Swift.String : Swift.Double]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:SD"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud9SdkSensorV12current_dataSDySSSdGvg",
+                "mangledName": "$s18CoiliiotSenseCloud9SdkSensorV12current_dataSDySSSdGvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "rssi",
+            "printedName": "rssi",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud9SdkSensorV4rssiSdSgvp",
+            "mangledName": "$s18CoiliiotSenseCloud9SdkSensorV4rssiSdSgvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud9SdkSensorV4rssiSdSgvg",
+                "mangledName": "$s18CoiliiotSenseCloud9SdkSensorV4rssiSdSgvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "battery",
+            "printedName": "battery",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Double?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud9SdkSensorV7batterySdSgvp",
+            "mangledName": "$s18CoiliiotSenseCloud9SdkSensorV7batterySdSgvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Double?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Double",
+                        "printedName": "Swift.Double",
+                        "usr": "s:Sd"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud9SdkSensorV7batterySdSgvg",
+                "mangledName": "$s18CoiliiotSenseCloud9SdkSensorV7batterySdSgvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:18CoiliiotSenseCloud9SdkSensorV",
+        "mangledName": "$s18CoiliiotSenseCloud9SdkSensorV",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "Function",
+        "name": "registerGateway",
+        "printedName": "registerGateway(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "SdkGateway",
+            "printedName": "CoiliiotSenseCloud.SdkGateway",
+            "usr": "s:18CoiliiotSenseCloud10SdkGatewayV"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:18CoiliiotSenseCloud15registerGatewayyAA03SdkE0VSSYaKF",
+        "mangledName": "$s18CoiliiotSenseCloud15registerGatewayyAA03SdkE0VSSYaKF",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "throwing": true,
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "removeGateway",
+        "printedName": "removeGateway(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:18CoiliiotSenseCloud13removeGatewayyySSYaKF",
+        "mangledName": "$s18CoiliiotSenseCloud13removeGatewayyySSYaKF",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "throwing": true,
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "registerSensor",
+        "printedName": "registerSensor(gatewayId:sensorId:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:18CoiliiotSenseCloud14registerSensor9gatewayId06sensorG0ySS_SStYaKF",
+        "mangledName": "$s18CoiliiotSenseCloud14registerSensor9gatewayId06sensorG0ySS_SStYaKF",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "throwing": true,
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "unregisterSensor",
+        "printedName": "unregisterSensor(gatewayId:sensorId:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:18CoiliiotSenseCloud16unregisterSensor9gatewayId06sensorG0ySS_SStYaKF",
+        "mangledName": "$s18CoiliiotSenseCloud16unregisterSensor9gatewayId06sensorG0ySS_SStYaKF",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "throwing": true,
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "getLatestSensorData",
+        "printedName": "getLatestSensorData(gatewayId:sensorId:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "LatestSensorData",
+            "printedName": "CoiliiotSenseCloud.LatestSensorData",
+            "usr": "s:18CoiliiotSenseCloud16LatestSensorDataV"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:18CoiliiotSenseCloud19getLatestSensorData9gatewayId06sensorI0AA0efG0VSS_SStYaKF",
+        "mangledName": "$s18CoiliiotSenseCloud19getLatestSensorData9gatewayId06sensorI0AA0efG0VSS_SStYaKF",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "throwing": true,
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "listenForSensors",
+        "printedName": "listenForSensors(_:callback:)",
+        "children": [
+          {
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "() -> ()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ]
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "([CoiliiotSenseCloud.SdkSensor]) -> ()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[CoiliiotSenseCloud.SdkSensor]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SdkSensor",
+                    "printedName": "CoiliiotSenseCloud.SdkSensor",
+                    "usr": "s:18CoiliiotSenseCloud9SdkSensorV"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ]
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:18CoiliiotSenseCloud16listenForSensors_8callbackyycSS_ySayAA9SdkSensorVGctKF",
+        "mangledName": "$s18CoiliiotSenseCloud16listenForSensors_8callbackyycSS_ySayAA9SdkSensorVGctKF",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "throwing": true,
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "listenForGateways",
+        "printedName": "listenForGateways(callback:)",
+        "children": [
+          {
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "() -> ()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ]
+          },
+          {
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "([CoiliiotSenseCloud.SdkGateway]) -> ()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[CoiliiotSenseCloud.SdkGateway]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SdkGateway",
+                    "printedName": "CoiliiotSenseCloud.SdkGateway",
+                    "usr": "s:18CoiliiotSenseCloud10SdkGatewayV"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ]
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:18CoiliiotSenseCloud17listenForGateways8callbackyycySayAA10SdkGatewayVGc_tKF",
+        "mangledName": "$s18CoiliiotSenseCloud17listenForGateways8callbackyycySayAA10SdkGatewayVGc_tKF",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "throwing": true,
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Import",
+        "name": "FirebaseCore",
+        "printedName": "FirebaseCore",
+        "declKind": "Import",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "ImplementationOnly"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "SenseSdk",
+        "printedName": "SenseSdk",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "initSdk",
+            "printedName": "initSdk(config:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "SenseSdkConfig",
+                "printedName": "CoiliiotSenseCloud.SenseSdkConfig",
+                "usr": "s:18CoiliiotSenseCloud0B9SdkConfigV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:18CoiliiotSenseCloud0B3SdkO04initD06configyAA0bD6ConfigV_tFZ",
+            "mangledName": "$s18CoiliiotSenseCloud0B3SdkO04initD06configyAA0bD6ConfigV_tFZ",
+            "moduleName": "CoiliiotSenseCloud",
+            "static": true,
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:18CoiliiotSenseCloud0B3SdkO",
+        "mangledName": "$s18CoiliiotSenseCloud0B3SdkO",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "CoiliiotSenseCloud"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "SenseSdkConfig",
+        "printedName": "SenseSdkConfig",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "apiKey",
+            "printedName": "apiKey",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud0B9SdkConfigV6apiKeySSvp",
+            "mangledName": "$s18CoiliiotSenseCloud0B9SdkConfigV6apiKeySSvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud0B9SdkConfigV6apiKeySSvg",
+                "mangledName": "$s18CoiliiotSenseCloud0B9SdkConfigV6apiKeySSvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "appId",
+            "printedName": "appId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud0B9SdkConfigV5appIdSSvp",
+            "mangledName": "$s18CoiliiotSenseCloud0B9SdkConfigV5appIdSSvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud0B9SdkConfigV5appIdSSvg",
+                "mangledName": "$s18CoiliiotSenseCloud0B9SdkConfigV5appIdSSvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "projectId",
+            "printedName": "projectId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud0B9SdkConfigV9projectIdSSvp",
+            "mangledName": "$s18CoiliiotSenseCloud0B9SdkConfigV9projectIdSSvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud0B9SdkConfigV9projectIdSSvg",
+                "mangledName": "$s18CoiliiotSenseCloud0B9SdkConfigV9projectIdSSvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "databaseURL",
+            "printedName": "databaseURL",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud0B9SdkConfigV11databaseURLSSvp",
+            "mangledName": "$s18CoiliiotSenseCloud0B9SdkConfigV11databaseURLSSvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud0B9SdkConfigV11databaseURLSSvg",
+                "mangledName": "$s18CoiliiotSenseCloud0B9SdkConfigV11databaseURLSSvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "storageBucket",
+            "printedName": "storageBucket",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud0B9SdkConfigV13storageBucketSSSgvp",
+            "mangledName": "$s18CoiliiotSenseCloud0B9SdkConfigV13storageBucketSSSgvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud0B9SdkConfigV13storageBucketSSSgvg",
+                "mangledName": "$s18CoiliiotSenseCloud0B9SdkConfigV13storageBucketSSSgvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "messagingSenderId",
+            "printedName": "messagingSenderId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud0B9SdkConfigV17messagingSenderIdSSvp",
+            "mangledName": "$s18CoiliiotSenseCloud0B9SdkConfigV17messagingSenderIdSSvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud0B9SdkConfigV17messagingSenderIdSSvg",
+                "mangledName": "$s18CoiliiotSenseCloud0B9SdkConfigV17messagingSenderIdSSvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(apiKey:appId:projectId:databaseURL:storageBucket:messagingSenderId:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "SenseSdkConfig",
+                "printedName": "CoiliiotSenseCloud.SenseSdkConfig",
+                "usr": "s:18CoiliiotSenseCloud0B9SdkConfigV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:18CoiliiotSenseCloud0B9SdkConfigV6apiKey5appId07projectI011databaseURL13storageBucket015messagingSenderI0ACSS_S4SSgSStcfc",
+            "mangledName": "$s18CoiliiotSenseCloud0B9SdkConfigV6apiKey5appId07projectI011databaseURL13storageBucket015messagingSenderI0ACSS_S4SSgSStcfc",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:18CoiliiotSenseCloud0B9SdkConfigV",
+        "mangledName": "$s18CoiliiotSenseCloud0B9SdkConfigV",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "CoiliiotSenseCloud"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "SenseSdkError",
+        "printedName": "SenseSdkError",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "notInitialized",
+            "printedName": "notInitialized",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseCloud.SenseSdkError.Type) -> CoiliiotSenseCloud.SenseSdkError",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SenseSdkError",
+                    "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                    "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseCloud.SenseSdkError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseSdkError",
+                        "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                        "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO14notInitializedyA2CmF",
+            "mangledName": "$s18CoiliiotSenseCloud0B8SdkErrorO14notInitializedyA2CmF",
+            "moduleName": "CoiliiotSenseCloud"
+          },
+          {
+            "kind": "Var",
+            "name": "notSignedIn",
+            "printedName": "notSignedIn",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseCloud.SenseSdkError.Type) -> CoiliiotSenseCloud.SenseSdkError",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SenseSdkError",
+                    "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                    "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseCloud.SenseSdkError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseSdkError",
+                        "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                        "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO11notSignedInyA2CmF",
+            "mangledName": "$s18CoiliiotSenseCloud0B8SdkErrorO11notSignedInyA2CmF",
+            "moduleName": "CoiliiotSenseCloud"
+          },
+          {
+            "kind": "Var",
+            "name": "gatewayNotFound",
+            "printedName": "gatewayNotFound",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseCloud.SenseSdkError.Type) -> (Swift.String) -> CoiliiotSenseCloud.SenseSdkError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> CoiliiotSenseCloud.SenseSdkError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseSdkError",
+                        "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                        "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(gatewayId: Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseCloud.SenseSdkError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseSdkError",
+                        "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                        "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO15gatewayNotFoundyACSS_tcACmF",
+            "mangledName": "$s18CoiliiotSenseCloud0B8SdkErrorO15gatewayNotFoundyACSS_tcACmF",
+            "moduleName": "CoiliiotSenseCloud"
+          },
+          {
+            "kind": "Var",
+            "name": "gatewayAlreadyClaimed",
+            "printedName": "gatewayAlreadyClaimed",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseCloud.SenseSdkError.Type) -> (Swift.String) -> CoiliiotSenseCloud.SenseSdkError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> CoiliiotSenseCloud.SenseSdkError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseSdkError",
+                        "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                        "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(gatewayId: Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseCloud.SenseSdkError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseSdkError",
+                        "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                        "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO21gatewayAlreadyClaimedyACSS_tcACmF",
+            "mangledName": "$s18CoiliiotSenseCloud0B8SdkErrorO21gatewayAlreadyClaimedyACSS_tcACmF",
+            "moduleName": "CoiliiotSenseCloud"
+          },
+          {
+            "kind": "Var",
+            "name": "gatewayNotOwned",
+            "printedName": "gatewayNotOwned",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseCloud.SenseSdkError.Type) -> (Swift.String) -> CoiliiotSenseCloud.SenseSdkError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> CoiliiotSenseCloud.SenseSdkError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseSdkError",
+                        "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                        "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(gatewayId: Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseCloud.SenseSdkError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseSdkError",
+                        "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                        "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO15gatewayNotOwnedyACSS_tcACmF",
+            "mangledName": "$s18CoiliiotSenseCloud0B8SdkErrorO15gatewayNotOwnedyACSS_tcACmF",
+            "moduleName": "CoiliiotSenseCloud"
+          },
+          {
+            "kind": "Var",
+            "name": "noOwnershipRecord",
+            "printedName": "noOwnershipRecord",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseCloud.SenseSdkError.Type) -> (Swift.String) -> CoiliiotSenseCloud.SenseSdkError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> CoiliiotSenseCloud.SenseSdkError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseSdkError",
+                        "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                        "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(gatewayId: Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseCloud.SenseSdkError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseSdkError",
+                        "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                        "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO17noOwnershipRecordyACSS_tcACmF",
+            "mangledName": "$s18CoiliiotSenseCloud0B8SdkErrorO17noOwnershipRecordyACSS_tcACmF",
+            "moduleName": "CoiliiotSenseCloud"
+          },
+          {
+            "kind": "Var",
+            "name": "sensorAlreadyClaimed",
+            "printedName": "sensorAlreadyClaimed",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseCloud.SenseSdkError.Type) -> (Swift.String) -> CoiliiotSenseCloud.SenseSdkError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> CoiliiotSenseCloud.SenseSdkError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseSdkError",
+                        "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                        "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(sensorId: Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseCloud.SenseSdkError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseSdkError",
+                        "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                        "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO20sensorAlreadyClaimedyACSS_tcACmF",
+            "mangledName": "$s18CoiliiotSenseCloud0B8SdkErrorO20sensorAlreadyClaimedyACSS_tcACmF",
+            "moduleName": "CoiliiotSenseCloud"
+          },
+          {
+            "kind": "Var",
+            "name": "sensorNotOwned",
+            "printedName": "sensorNotOwned",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseCloud.SenseSdkError.Type) -> (Swift.String) -> CoiliiotSenseCloud.SenseSdkError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> CoiliiotSenseCloud.SenseSdkError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseSdkError",
+                        "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                        "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(sensorId: Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseCloud.SenseSdkError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseSdkError",
+                        "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                        "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO14sensorNotOwnedyACSS_tcACmF",
+            "mangledName": "$s18CoiliiotSenseCloud0B8SdkErrorO14sensorNotOwnedyACSS_tcACmF",
+            "moduleName": "CoiliiotSenseCloud"
+          },
+          {
+            "kind": "Var",
+            "name": "noSensorOwnershipRecord",
+            "printedName": "noSensorOwnershipRecord",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseCloud.SenseSdkError.Type) -> (Swift.String) -> CoiliiotSenseCloud.SenseSdkError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> CoiliiotSenseCloud.SenseSdkError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseSdkError",
+                        "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                        "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(sensorId: Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseCloud.SenseSdkError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseSdkError",
+                        "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                        "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO23noSensorOwnershipRecordyACSS_tcACmF",
+            "mangledName": "$s18CoiliiotSenseCloud0B8SdkErrorO23noSensorOwnershipRecordyACSS_tcACmF",
+            "moduleName": "CoiliiotSenseCloud"
+          },
+          {
+            "kind": "Var",
+            "name": "noSensorData",
+            "printedName": "noSensorData",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseCloud.SenseSdkError.Type) -> (Swift.String, Swift.String) -> CoiliiotSenseCloud.SenseSdkError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String, Swift.String) -> CoiliiotSenseCloud.SenseSdkError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseSdkError",
+                        "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                        "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(gatewayId: Swift.String, sensorId: Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseCloud.SenseSdkError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseSdkError",
+                        "printedName": "CoiliiotSenseCloud.SenseSdkError",
+                        "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO12noSensorDatayACSS_SStcACmF",
+            "mangledName": "$s18CoiliiotSenseCloud0B8SdkErrorO12noSensorDatayACSS_SStcACmF",
+            "moduleName": "CoiliiotSenseCloud"
+          },
+          {
+            "kind": "Var",
+            "name": "errorDescription",
+            "printedName": "errorDescription",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO16errorDescriptionSSSgvp",
+            "mangledName": "$s18CoiliiotSenseCloud0B8SdkErrorO16errorDescriptionSSSgvp",
+            "moduleName": "CoiliiotSenseCloud",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO16errorDescriptionSSSgvg",
+                "mangledName": "$s18CoiliiotSenseCloud0B8SdkErrorO16errorDescriptionSSSgvg",
+                "moduleName": "CoiliiotSenseCloud",
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:18CoiliiotSenseCloud0B8SdkErrorO",
+        "mangledName": "$s18CoiliiotSenseCloud0B8SdkErrorO",
+        "moduleName": "CoiliiotSenseCloud",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Error",
+            "printedName": "Error",
+            "usr": "s:s5ErrorP",
+            "mangledName": "$ss5ErrorP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "LocalizedError",
+            "printedName": "LocalizedError",
+            "usr": "s:10Foundation14LocalizedErrorP",
+            "mangledName": "$s10Foundation14LocalizedErrorP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      }
+    ],
+    "json_format_version": 8
+  },
+  "ConstValues": [
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseCloud\/Device.swift",
+      "kind": "Dictionary",
+      "offset": 3512,
+      "length": 3,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseCloud\/Device.swift",
+      "kind": "IntegerLiteral",
+      "offset": 6631,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseCloud\/SenseSdk.swift",
+      "kind": "StringLiteral",
+      "offset": 518,
+      "length": 16,
+      "value": "\"coiliiot-sense\""
+    }
+  ]
+}

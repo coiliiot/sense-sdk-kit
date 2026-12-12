@@ -1,0 +1,3 @@
+framework module CoiliiotSenseBLE {
+  header "CoiliiotSenseBLE-Swift.h"
+}

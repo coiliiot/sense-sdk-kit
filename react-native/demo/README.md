@@ -1,25 +1,38 @@
 # Coiliiot Sense SDK Demo
 
-A minimal React Native app demonstrating `@coiliiot/sense-sdk` end to end:
-sign in → provision a gateway over BLE → register it → claim a sensor →
-read its latest data. This targets Coiliiot's **staging** sandbox
+A minimal React Native app demonstrating both parts of the SDK end to end:
+sign in → provision a gateway over BLE (`@coiliiot/sense-ble`) → register
+it → claim a sensor → read its latest data (`@coiliiot/sense-cloud`). This targets Coiliiot's **staging** sandbox
 (`coiliiot-sense-staging`), not production — nothing here touches real
 customer data.
 
-All the actual logic lives in the SDK package (`../sdk`); this app is
+All the actual logic lives in the SDK packages (`../sdk-ble`, `../sdk-cloud`); this app is
 just a thin UI wrapper around its functions plus sign-in, in
 [App.tsx](App.tsx).
 
+The demo uses both parts of the SDK. **It starts with sign-in**: the
+demo gateways run Coiliiot's staging firmware, and that firmware needs the
+signed-in user's account ID along with the WiFi details. Each step on the
+screen says which part it uses: sign-in, register and the sensor steps are
+the Cloud part; scan and send WiFi details are the Bluetooth part. The
+sandbox config in the code is only used by the Cloud part.
+
+The Bluetooth part doesn't need the Cloud part. An app for custom firmware
+that talks to your own cloud can use `@coiliiot/sense-ble` alone, with no
+Coiliiot account.
+
 ## Setup
 
-The SDK is referenced from `../sdk/coiliiot-sense-sdk-0.1.0.tgz` — already
-wired up in `package.json`:
+The SDK is referenced from `../sdk-ble/coiliiot-sense-ble-0.2.0.tgz` and
+`../sdk-cloud/coiliiot-sense-cloud-0.2.0.tgz` — already wired up in
+`package.json`:
 
 ```json
-"@coiliiot/sense-sdk": "file:../sdk/coiliiot-sense-sdk-0.1.0.tgz"
+"@coiliiot/sense-ble": "file:../sdk-ble/coiliiot-sense-ble-0.2.0.tgz",
+"@coiliiot/sense-cloud": "file:../sdk-cloud/coiliiot-sense-cloud-0.2.0.tgz"
 ```
 
-This points at a `.tgz` file, not a folder, so npm extracts real files
+These point at `.tgz` files, not folders, so npm extracts real files
 into `node_modules` instead of symlinking — the same thing that happens
 when installing from a registry or a release URL. (Earlier versions of
 this app pointed at the `sdk/` folder directly, which npm symlinks; that

@@ -1,0 +1,1649 @@
+{
+  "ABIRoot": {
+    "kind": "Root",
+    "name": "CoiliiotSenseBLE",
+    "printedName": "CoiliiotSenseBLE",
+    "children": [
+      {
+        "kind": "Import",
+        "name": "CoreBluetooth",
+        "printedName": "CoreBluetooth",
+        "declKind": "Import",
+        "moduleName": "CoiliiotSenseBLE"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "CoiliiotSenseBLE"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "ProvisioningStage",
+        "printedName": "ProvisioningStage",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "wifiOk",
+            "printedName": "wifiOk",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.ProvisioningStage.Type) -> CoiliiotSenseBLE.ProvisioningStage",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProvisioningStage",
+                    "printedName": "CoiliiotSenseBLE.ProvisioningStage",
+                    "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.ProvisioningStage.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProvisioningStage",
+                        "printedName": "CoiliiotSenseBLE.ProvisioningStage",
+                        "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO6wifiOkyA2CmF",
+            "mangledName": "$s16CoiliiotSenseBLE17ProvisioningStageO6wifiOkyA2CmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Var",
+            "name": "ok",
+            "printedName": "ok",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.ProvisioningStage.Type) -> CoiliiotSenseBLE.ProvisioningStage",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProvisioningStage",
+                    "printedName": "CoiliiotSenseBLE.ProvisioningStage",
+                    "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.ProvisioningStage.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProvisioningStage",
+                        "printedName": "CoiliiotSenseBLE.ProvisioningStage",
+                        "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO2okyA2CmF",
+            "mangledName": "$s16CoiliiotSenseBLE17ProvisioningStageO2okyA2CmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Var",
+            "name": "wifiFail",
+            "printedName": "wifiFail",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.ProvisioningStage.Type) -> CoiliiotSenseBLE.ProvisioningStage",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProvisioningStage",
+                    "printedName": "CoiliiotSenseBLE.ProvisioningStage",
+                    "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.ProvisioningStage.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProvisioningStage",
+                        "printedName": "CoiliiotSenseBLE.ProvisioningStage",
+                        "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO8wifiFailyA2CmF",
+            "mangledName": "$s16CoiliiotSenseBLE17ProvisioningStageO8wifiFailyA2CmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Var",
+            "name": "serverFail",
+            "printedName": "serverFail",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.ProvisioningStage.Type) -> CoiliiotSenseBLE.ProvisioningStage",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProvisioningStage",
+                    "printedName": "CoiliiotSenseBLE.ProvisioningStage",
+                    "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.ProvisioningStage.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProvisioningStage",
+                        "printedName": "CoiliiotSenseBLE.ProvisioningStage",
+                        "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO10serverFailyA2CmF",
+            "mangledName": "$s16CoiliiotSenseBLE17ProvisioningStageO10serverFailyA2CmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProvisioningStage",
+                "printedName": "CoiliiotSenseBLE.ProvisioningStage",
+                "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProvisioningStage",
+                "printedName": "CoiliiotSenseBLE.ProvisioningStage",
+                "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s16CoiliiotSenseBLE17ProvisioningStageO2eeoiySbAC_ACtFZ",
+            "moduleName": "CoiliiotSenseBLE",
+            "static": true,
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "hashValue",
+            "printedName": "hashValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO9hashValueSivp",
+            "mangledName": "$s16CoiliiotSenseBLE17ProvisioningStageO9hashValueSivp",
+            "moduleName": "CoiliiotSenseBLE",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO9hashValueSivg",
+                "mangledName": "$s16CoiliiotSenseBLE17ProvisioningStageO9hashValueSivg",
+                "moduleName": "CoiliiotSenseBLE",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "hash",
+            "printedName": "hash(into:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Hasher",
+                "printedName": "Swift.Hasher",
+                "paramValueOwnership": "InOut",
+                "usr": "s:s6HasherV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO4hash4intoys6HasherVz_tF",
+            "mangledName": "$s16CoiliiotSenseBLE17ProvisioningStageO4hash4intoys6HasherVz_tF",
+            "moduleName": "CoiliiotSenseBLE",
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO",
+        "mangledName": "$s16CoiliiotSenseBLE17ProvisioningStageO",
+        "moduleName": "CoiliiotSenseBLE",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "DiscoveredGateway",
+        "printedName": "DiscoveredGateway",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "id",
+            "printedName": "id",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16CoiliiotSenseBLE17DiscoveredGatewayV2idSSvp",
+            "mangledName": "$s16CoiliiotSenseBLE17DiscoveredGatewayV2idSSvp",
+            "moduleName": "CoiliiotSenseBLE",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16CoiliiotSenseBLE17DiscoveredGatewayV2idSSvg",
+                "mangledName": "$s16CoiliiotSenseBLE17DiscoveredGatewayV2idSSvg",
+                "moduleName": "CoiliiotSenseBLE",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "model",
+            "printedName": "model",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16CoiliiotSenseBLE17DiscoveredGatewayV5modelSSvp",
+            "mangledName": "$s16CoiliiotSenseBLE17DiscoveredGatewayV5modelSSvp",
+            "moduleName": "CoiliiotSenseBLE",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16CoiliiotSenseBLE17DiscoveredGatewayV5modelSSvg",
+                "mangledName": "$s16CoiliiotSenseBLE17DiscoveredGatewayV5modelSSvg",
+                "moduleName": "CoiliiotSenseBLE",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "rssi",
+            "printedName": "rssi",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Int?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16CoiliiotSenseBLE17DiscoveredGatewayV4rssiSiSgvp",
+            "mangledName": "$s16CoiliiotSenseBLE17DiscoveredGatewayV4rssiSiSgvp",
+            "moduleName": "CoiliiotSenseBLE",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Int?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16CoiliiotSenseBLE17DiscoveredGatewayV4rssiSiSgvg",
+                "mangledName": "$s16CoiliiotSenseBLE17DiscoveredGatewayV4rssiSiSgvg",
+                "moduleName": "CoiliiotSenseBLE",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:16CoiliiotSenseBLE17DiscoveredGatewayV",
+        "mangledName": "$s16CoiliiotSenseBLE17DiscoveredGatewayV",
+        "moduleName": "CoiliiotSenseBLE",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "Function",
+        "name": "scanForGateways",
+        "printedName": "scanForGateways(names:onUpdate:onError:onEnd:)",
+        "children": [
+          {
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "() -> ()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ]
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "[Swift.String]?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.String]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "hasDefaultArg": true,
+            "usr": "s:Sq"
+          },
+          {
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "([CoiliiotSenseBLE.DiscoveredGateway]) -> ()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[CoiliiotSenseBLE.DiscoveredGateway]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DiscoveredGateway",
+                    "printedName": "CoiliiotSenseBLE.DiscoveredGateway",
+                    "usr": "s:16CoiliiotSenseBLE17DiscoveredGatewayV"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ]
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "((any Swift.Error) -> ())?",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(any Swift.Error) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Error",
+                    "printedName": "any Swift.Error",
+                    "usr": "s:s5ErrorP"
+                  }
+                ]
+              }
+            ],
+            "hasDefaultArg": true,
+            "usr": "s:Sq"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "(() -> ())?",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "() -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ]
+              }
+            ],
+            "hasDefaultArg": true,
+            "usr": "s:Sq"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:16CoiliiotSenseBLE15scanForGateways5names8onUpdate0H5Error0H3EndyycSaySSGSg_ySayAA17DiscoveredGatewayVGcys0J0_pcSgyycSgtF",
+        "mangledName": "$s16CoiliiotSenseBLE15scanForGateways5names8onUpdate0H5Error0H3EndyycSaySSGSg_ySayAA17DiscoveredGatewayVGcys0J0_pcSgyycSgtF",
+        "moduleName": "CoiliiotSenseBLE",
+        "declAttributes": [
+          "AccessControl",
+          "DiscardableResult",
+          "RawDocComment"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "connectToGateway",
+        "printedName": "connectToGateway(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:16CoiliiotSenseBLE16connectToGatewayyySSYaKF",
+        "mangledName": "$s16CoiliiotSenseBLE16connectToGatewayyySSYaKF",
+        "moduleName": "CoiliiotSenseBLE",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "throwing": true,
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "disconnectFromGateway",
+        "printedName": "disconnectFromGateway(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:16CoiliiotSenseBLE21disconnectFromGatewayyySSF",
+        "mangledName": "$s16CoiliiotSenseBLE21disconnectFromGatewayyySSF",
+        "moduleName": "CoiliiotSenseBLE",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "sendWifiCredentials",
+        "printedName": "sendWifiCredentials(_:ssid:password:accountId:onProgress:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.String?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "hasDefaultArg": true,
+            "usr": "s:Sq"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "((CoiliiotSenseBLE.ProvisioningStage) -> ())?",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.ProvisioningStage) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProvisioningStage",
+                    "printedName": "CoiliiotSenseBLE.ProvisioningStage",
+                    "usr": "s:16CoiliiotSenseBLE17ProvisioningStageO"
+                  }
+                ]
+              }
+            ],
+            "hasDefaultArg": true,
+            "usr": "s:Sq"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:16CoiliiotSenseBLE19sendWifiCredentials_4ssid8password9accountId10onProgressySS_S3SSgyAA17ProvisioningStageOcSgtYaKF",
+        "mangledName": "$s16CoiliiotSenseBLE19sendWifiCredentials_4ssid8password9accountId10onProgressySS_S3SSgyAA17ProvisioningStageOcSgtYaKF",
+        "moduleName": "CoiliiotSenseBLE",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "throwing": true,
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "CoiliiotSenseBLE"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "SenseBleError",
+        "printedName": "SenseBleError",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "gatewayNotScanned",
+            "printedName": "gatewayNotScanned",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.SenseBleError.Type) -> (Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(gatewayId: Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.SenseBleError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE0B8BleErrorO17gatewayNotScannedyACSS_tcACmF",
+            "mangledName": "$s16CoiliiotSenseBLE0B8BleErrorO17gatewayNotScannedyACSS_tcACmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Var",
+            "name": "gatewayNotConnected",
+            "printedName": "gatewayNotConnected",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.SenseBleError.Type) -> (Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(gatewayId: Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.SenseBleError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE0B8BleErrorO19gatewayNotConnectedyACSS_tcACmF",
+            "mangledName": "$s16CoiliiotSenseBLE0B8BleErrorO19gatewayNotConnectedyACSS_tcACmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Var",
+            "name": "bluetoothUnavailable",
+            "printedName": "bluetoothUnavailable",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.SenseBleError.Type) -> (Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(state: Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.SenseBleError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE0B8BleErrorO20bluetoothUnavailableyACSS_tcACmF",
+            "mangledName": "$s16CoiliiotSenseBLE0B8BleErrorO20bluetoothUnavailableyACSS_tcACmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Var",
+            "name": "bluetoothPermissionDenied",
+            "printedName": "bluetoothPermissionDenied",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.SenseBleError.Type) -> CoiliiotSenseBLE.SenseBleError",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SenseBleError",
+                    "printedName": "CoiliiotSenseBLE.SenseBleError",
+                    "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.SenseBleError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE0B8BleErrorO25bluetoothPermissionDeniedyA2CmF",
+            "mangledName": "$s16CoiliiotSenseBLE0B8BleErrorO25bluetoothPermissionDeniedyA2CmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Var",
+            "name": "scanFailed",
+            "printedName": "scanFailed",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.SenseBleError.Type) -> (any Swift.Error) -> CoiliiotSenseBLE.SenseBleError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(any Swift.Error) -> CoiliiotSenseBLE.SenseBleError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(underlying: any Swift.Error)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Error",
+                            "printedName": "any Swift.Error",
+                            "usr": "s:s5ErrorP"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.SenseBleError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE0B8BleErrorO10scanFailedyACs0E0_p_tcACmF",
+            "mangledName": "$s16CoiliiotSenseBLE0B8BleErrorO10scanFailedyACs0E0_p_tcACmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Var",
+            "name": "connectTimedOut",
+            "printedName": "connectTimedOut",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.SenseBleError.Type) -> (Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(gatewayId: Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.SenseBleError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE0B8BleErrorO15connectTimedOutyACSS_tcACmF",
+            "mangledName": "$s16CoiliiotSenseBLE0B8BleErrorO15connectTimedOutyACSS_tcACmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Var",
+            "name": "connectionLost",
+            "printedName": "connectionLost",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.SenseBleError.Type) -> (Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(gatewayId: Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.SenseBleError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE0B8BleErrorO14connectionLostyACSS_tcACmF",
+            "mangledName": "$s16CoiliiotSenseBLE0B8BleErrorO14connectionLostyACSS_tcACmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Var",
+            "name": "serviceDiscoveryFailed",
+            "printedName": "serviceDiscoveryFailed",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.SenseBleError.Type) -> (Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(gatewayId: Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.SenseBleError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE0B8BleErrorO22serviceDiscoveryFailedyACSS_tcACmF",
+            "mangledName": "$s16CoiliiotSenseBLE0B8BleErrorO22serviceDiscoveryFailedyACSS_tcACmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Var",
+            "name": "wifiCredentialsRejected",
+            "printedName": "wifiCredentialsRejected",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.SenseBleError.Type) -> CoiliiotSenseBLE.SenseBleError",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SenseBleError",
+                    "printedName": "CoiliiotSenseBLE.SenseBleError",
+                    "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.SenseBleError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE0B8BleErrorO23wifiCredentialsRejectedyA2CmF",
+            "mangledName": "$s16CoiliiotSenseBLE0B8BleErrorO23wifiCredentialsRejectedyA2CmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Var",
+            "name": "gatewayReachedCloudFailed",
+            "printedName": "gatewayReachedCloudFailed",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.SenseBleError.Type) -> CoiliiotSenseBLE.SenseBleError",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "SenseBleError",
+                    "printedName": "CoiliiotSenseBLE.SenseBleError",
+                    "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.SenseBleError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE0B8BleErrorO25gatewayReachedCloudFailedyA2CmF",
+            "mangledName": "$s16CoiliiotSenseBLE0B8BleErrorO25gatewayReachedCloudFailedyA2CmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Var",
+            "name": "unexpectedProvisioningResult",
+            "printedName": "unexpectedProvisioningResult",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.SenseBleError.Type) -> (Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.SenseBleError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE0B8BleErrorO28unexpectedProvisioningResultyACSScACmF",
+            "mangledName": "$s16CoiliiotSenseBLE0B8BleErrorO28unexpectedProvisioningResultyACSScACmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Var",
+            "name": "provisioningUnconfirmed",
+            "printedName": "provisioningUnconfirmed",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.SenseBleError.Type) -> (Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(gatewayId: Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.SenseBleError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE0B8BleErrorO23provisioningUnconfirmedyACSS_tcACmF",
+            "mangledName": "$s16CoiliiotSenseBLE0B8BleErrorO23provisioningUnconfirmedyACSS_tcACmF",
+            "moduleName": "CoiliiotSenseBLE",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "errorDescription",
+            "printedName": "errorDescription",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16CoiliiotSenseBLE0B8BleErrorO16errorDescriptionSSSgvp",
+            "mangledName": "$s16CoiliiotSenseBLE0B8BleErrorO16errorDescriptionSSSgvp",
+            "moduleName": "CoiliiotSenseBLE",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16CoiliiotSenseBLE0B8BleErrorO16errorDescriptionSSSgvg",
+                "mangledName": "$s16CoiliiotSenseBLE0B8BleErrorO16errorDescriptionSSSgvg",
+                "moduleName": "CoiliiotSenseBLE",
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO",
+        "mangledName": "$s16CoiliiotSenseBLE0B8BleErrorO",
+        "moduleName": "CoiliiotSenseBLE",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Error",
+            "printedName": "Error",
+            "usr": "s:s5ErrorP",
+            "mangledName": "$ss5ErrorP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "LocalizedError",
+            "printedName": "LocalizedError",
+            "usr": "s:10Foundation14LocalizedErrorP",
+            "mangledName": "$s10Foundation14LocalizedErrorP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      }
+    ],
+    "json_format_version": 8
+  },
+  "ConstValues": [
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "StringLiteral",
+      "offset": 340,
+      "length": 38,
+      "value": "\"12345678-1234-5678-1234-56789abcdef0\""
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "StringLiteral",
+      "offset": 422,
+      "length": 38,
+      "value": "\"12345678-1234-5678-1234-56789abcdef1\""
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "StringLiteral",
+      "offset": 506,
+      "length": 38,
+      "value": "\"12345678-1234-5678-1234-56789abcdef2\""
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "Array",
+      "offset": 776,
+      "length": 12,
+      "value": "[\"Coiliiot\"]"
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "StringLiteral",
+      "offset": 1095,
+      "length": 9,
+      "value": "\"wifi_ok\""
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "StringLiteral",
+      "offset": 1128,
+      "length": 4,
+      "value": "\"ok\""
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "StringLiteral",
+      "offset": 1162,
+      "length": 11,
+      "value": "\"wifi_fail\""
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "StringLiteral",
+      "offset": 1205,
+      "length": 13,
+      "value": "\"server_fail\""
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "FloatLiteral",
+      "offset": 1268,
+      "length": 3,
+      "value": "3.0"
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "FloatLiteral",
+      "offset": 1322,
+      "length": 4,
+      "value": "10.0"
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "FloatLiteral",
+      "offset": 1537,
+      "length": 4,
+      "value": "90.0"
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "BooleanLiteral",
+      "offset": 2823,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "IntegerLiteral",
+      "offset": 4282,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "Dictionary",
+      "offset": 5475,
+      "length": 3,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "Dictionary",
+      "offset": 6002,
+      "length": 3,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "Dictionary",
+      "offset": 6252,
+      "length": 3,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "Dictionary",
+      "offset": 6320,
+      "length": 3,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "BooleanLiteral",
+      "offset": 6416,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "Dictionary",
+      "offset": 6479,
+      "length": 3,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "Array",
+      "offset": 6673,
+      "length": 2,
+      "value": "[]"
+    }
+  ]
+}

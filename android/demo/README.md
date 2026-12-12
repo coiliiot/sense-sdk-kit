@@ -1,14 +1,14 @@
 # Coiliiot Sense SDK Demo (Android)
 
-A minimal native Android app demonstrating `@coiliiot/sense-sdk` end to
-end: sign in → scan → provision a gateway over BLE → register it → claim
-a sensor → read its latest data. This targets Coiliiot's **staging**
+A minimal native Android app demonstrating both parts of the SDK end to
+end: sign in → scan → provision a gateway over BLE (Bluetooth part) →
+register it → claim a sensor → read its latest data (Cloud part). This targets Coiliiot's **staging**
 sandbox (`coiliiot-sense-staging`), not production — nothing here touches
 real customer data. Same flow as the React Native demo in
 [`sense-sdk-kit/react-native/demo`](../../react-native/demo),
 rebuilt natively.
 
-All the actual logic lives in the SDK (`../sdk`); this app is a thin
+All the actual logic lives in the SDK (`../sdk-ble`, `../sdk-cloud`); this app is a thin
 Jetpack Compose UI wrapper around its functions —
 [`DemoViewModel.kt`](app/src/main/kotlin/com/coiliiot/sensesdkdemo/DemoViewModel.kt)
 holds the state and calls the SDK, and
@@ -26,9 +26,21 @@ Open this folder in Android Studio, or from the command line:
 ./gradlew :app:assembleDebug
 ```
 
-The SDK is referenced directly from `../sdk/coiliiot-sense-sdk-0.1.0.aar`
-— already wired up in `app/build.gradle.kts`, nothing to install
-separately.
+The SDK is referenced directly from
+`../sdk-ble/coiliiot-sense-ble-0.2.0.aar` and
+`../sdk-cloud/coiliiot-sense-cloud-0.2.0.aar` — already wired up in
+`app/build.gradle.kts`, nothing to install separately.
+
+The demo uses both parts of the SDK. **It starts with sign-in**: the
+demo gateways run Coiliiot's staging firmware, and that firmware needs the
+signed-in user's account ID along with the WiFi details. Each step on the
+screen says which part it uses: sign-in, register and the sensor steps are
+the Cloud part; scan and send WiFi details are the Bluetooth part. The
+sandbox config in the code is only used by the Cloud part.
+
+The Bluetooth part doesn't need the Cloud part. An app for custom firmware
+that talks to your own cloud can use `coiliiot-sense-ble` alone, with no
+Coiliiot account.
 
 ## Test account
 
@@ -57,7 +69,7 @@ contact Coiliiot to have it OTA'd to staging firmware first.
 
 Tapping "Scan for Gateways" triggers Android's runtime permission dialog
 for Bluetooth/location — this is the app's own responsibility, not the
-SDK's (see [`../sdk/README.md`](../sdk/README.md)'s "Why
+SDK's (see [`../sdk-cloud/README.md`](../sdk-cloud/README.md)'s "Why
 `scanForGateways()` doesn't request permissions itself").
 
 The manifest also declares `BLUETOOTH_SCAN` with

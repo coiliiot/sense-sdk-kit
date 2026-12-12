@@ -10,11 +10,14 @@ targets:
     sources:
       - SenseSDKDemo
     dependencies:
-      # The compiled XCFramework from ../sdk — same artifact an OEM
+      # The compiled XCFrameworks from ../sdk-ble and ../sdk-cloud — same
+      # artifacts an OEM
       # partner gets, not the SDK's source. This app must never reference
       # sense-sdk's source directly (a sibling, private repo); doing so
       # would make it unshippable as an OEM reference app.
-      - framework: ../sdk/CoiliiotSenseSDK.xcframework
+      - framework: ../sdk-ble/CoiliiotSenseBLE.xcframework
+        embed: true
+      - framework: ../sdk-cloud/CoiliiotSenseCloud.xcframework
         embed: true
     settings:
       base:

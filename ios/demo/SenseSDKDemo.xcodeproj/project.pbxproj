@@ -7,11 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		07D7CAA93CFD037621D338B0 /* CoiliiotSenseCloud.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = DA2632E67C6B4D9C099E07EE /* CoiliiotSenseCloud.xcframework */; };
 		376F026294CC780322D7112A /* DemoViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13776A93CBEBF2D67893E120 /* DemoViewModel.swift */; };
 		66C018E54CE18329681AE47B /* SenseSDKDemoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CD45F9BA847376C7FC5E852 /* SenseSDKDemoApp.swift */; };
-		75BB66DA48EB244D8902B9DF /* CoiliiotSenseSDK.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = F99771C25A7790B2E7303641 /* CoiliiotSenseSDK.xcframework */; };
+		701B5E57BB805E8C37A0A0A8 /* CoiliiotSenseBLE.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 0FC1E634E9279A934E3D4AE2 /* CoiliiotSenseBLE.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		83F9B8502A15444BC0BE8D41 /* CoiliiotSenseBLE.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0FC1E634E9279A934E3D4AE2 /* CoiliiotSenseBLE.xcframework */; };
+		B18A19FE5081D934F768D655 /* CoiliiotSenseCloud.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = DA2632E67C6B4D9C099E07EE /* CoiliiotSenseCloud.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		B43A90957EC3945B9F6AD2C5 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D42B40BDA606582B26CDCF3F /* ContentView.swift */; };
-		F065335A8E4934EC01DB12D3 /* CoiliiotSenseSDK.xcframework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = F99771C25A7790B2E7303641 /* CoiliiotSenseSDK.xcframework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -21,7 +23,8 @@
 			dstPath = "";
 			dstSubfolderSpec = 10;
 			files = (
-				F065335A8E4934EC01DB12D3 /* CoiliiotSenseSDK.xcframework in Embed Frameworks */,
+				701B5E57BB805E8C37A0A0A8 /* CoiliiotSenseBLE.xcframework in Embed Frameworks */,
+				B18A19FE5081D934F768D655 /* CoiliiotSenseCloud.xcframework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -30,10 +33,11 @@
 
 /* Begin PBXFileReference section */
 		0CD45F9BA847376C7FC5E852 /* SenseSDKDemoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SenseSDKDemoApp.swift; sourceTree = "<group>"; };
+		0FC1E634E9279A934E3D4AE2 /* CoiliiotSenseBLE.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = CoiliiotSenseBLE.xcframework; path = "../sdk-ble/CoiliiotSenseBLE.xcframework"; sourceTree = "<group>"; };
 		13776A93CBEBF2D67893E120 /* DemoViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoViewModel.swift; sourceTree = "<group>"; };
-		5FFE5C8F5DA05555B83C2B86 /* SenseSDKDemo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SenseSDKDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5FFE5C8F5DA05555B83C2B86 /* SenseSDKDemo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SenseSDKDemo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		D42B40BDA606582B26CDCF3F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		F99771C25A7790B2E7303641 /* CoiliiotSenseSDK.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = CoiliiotSenseSDK.xcframework; path = ../sdk/CoiliiotSenseSDK.xcframework; sourceTree = "<group>"; };
+		DA2632E67C6B4D9C099E07EE /* CoiliiotSenseCloud.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = CoiliiotSenseCloud.xcframework; path = "../sdk-cloud/CoiliiotSenseCloud.xcframework"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -41,7 +45,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				75BB66DA48EB244D8902B9DF /* CoiliiotSenseSDK.xcframework in Frameworks */,
+				83F9B8502A15444BC0BE8D41 /* CoiliiotSenseBLE.xcframework in Frameworks */,
+				07D7CAA93CFD037621D338B0 /* CoiliiotSenseCloud.xcframework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -60,7 +65,8 @@
 		565C83E5FC9A7DE9BC81B371 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				F99771C25A7790B2E7303641 /* CoiliiotSenseSDK.xcframework */,
+				0FC1E634E9279A934E3D4AE2 /* CoiliiotSenseBLE.xcframework */,
+				DA2632E67C6B4D9C099E07EE /* CoiliiotSenseCloud.xcframework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -279,9 +285,11 @@
 				"CODE_SIGNING_REQUIRED[sdk=iphonesimulator*]" = NO;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = K3B7WH7CV2;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"../sdk\"",
+					"\"../sdk-ble\"",
+					"\"../sdk-cloud\"",
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Sense SDK Demo";
@@ -305,9 +313,11 @@
 				"CODE_SIGNING_REQUIRED[sdk=iphonesimulator*]" = NO;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = K3B7WH7CV2;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(inherited)",
-					"\"../sdk\"",
+					"\"../sdk-ble\"",
+					"\"../sdk-cloud\"",
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Sense SDK Demo";

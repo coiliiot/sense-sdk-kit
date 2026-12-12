@@ -9,11 +9,32 @@ This repo ships **compiled** SDKs and full documentation, not source —
 see each platform's own README for install/usage details and its own
 demo app to copy from freely.
 
+## Two parts: Bluetooth and Cloud
+
+The SDK comes in two parts that don't depend on each other:
+
+| Part | What it does | Needs |
+|---|---|---|
+| **Bluetooth** | Find a gateway nearby, connect, send it WiFi details | Nothing from Coiliiot: no account, no Firebase |
+| **Cloud** | Sign in, add gateways and sensors to an account, latest readings | A staging account (see below) |
+
+| Your gateways… | Use |
+|---|---|
+| talk to Coiliiot's cloud | both parts |
+| run custom firmware that talks to **your own** cloud | the Bluetooth part only |
+
+The demo apps use both parts and start with sign-in, because the demo
+gateways run Coiliiot's staging firmware, which needs the signed-in
+account's ID when it gets its WiFi details. That's a need of the demo, not
+of the Bluetooth part: with custom firmware and your own cloud, use the
+Bluetooth part alone, with no Coiliiot account.
+
 ## Before you start
 
-Two things only Coiliiot can set up for you — reach out before trying to
-run any of the demo apps or integrate an SDK, or you'll be stuck at the
-sign-in screen or unable to provision a gateway:
+For the Cloud part, two things only Coiliiot can set up for you — reach
+out before trying the demo apps' cloud steps or integrating the Cloud
+part, or you'll be stuck at the sign-in screen or unable to provision a
+gateway:
 
 - **A staging test account.** There's no self-serve sign-up — sandbox
   accounts on `coiliiot-sense-staging` are provisioned individually per
@@ -43,9 +64,12 @@ we send with your staging account.
 
 <img src="docs/demo.gif" alt="RN demo app: sign in, scan, provision, register, claim sensors" width="320">
 
-- **[`react-native/sdk/`](react-native/sdk)** — compiled JS + type
-  declarations (`lib/`), the packed installable tarball, and the full
-  [API README](react-native/sdk/README.md). No TypeScript source.
+- **[`react-native/sdk-ble/`](react-native/sdk-ble)** — the Bluetooth
+  part, `@coiliiot/sense-ble` (`coiliiot-sense-ble-0.2.0.tgz`), and its
+  [README](react-native/sdk-ble/README.md). No Firebase packages needed.
+- **[`react-native/sdk-cloud/`](react-native/sdk-cloud)** — the Cloud
+  part, `@coiliiot/sense-cloud` (`coiliiot-sense-cloud-0.2.0.tgz`), and its
+  [README](react-native/sdk-cloud/README.md). No TypeScript source.
 - **[`react-native/demo/`](react-native/demo)** — a complete,
   buildable reference app. See
   [`react-native/demo/README.md`](react-native/demo/README.md) for
@@ -53,8 +77,11 @@ we send with your staging account.
 
 ## Android
 
-- **[`android/sdk/`](android/sdk)** — the compiled `.aar` and the full
-  [API README](android/sdk/README.md). No Kotlin source.
+- **[`android/sdk-ble/`](android/sdk-ble)** — the Bluetooth part's
+  `.aar` and its [README](android/sdk-ble/README.md). No Firebase.
+- **[`android/sdk-cloud/`](android/sdk-cloud)** — the Cloud part's
+  `.aar` and its [README](android/sdk-cloud/README.md). No Kotlin
+  source.
 - **[`android/demo/`](android/demo)** — a complete, buildable native
   Kotlin/Compose reference app exercising the same flow as the RN
   demo, and verified end to end on real hardware. See
@@ -67,9 +94,13 @@ into a KMP app directly, with no bridge needed.
 
 ## iOS
 
-- **[`ios/sdk/`](ios/sdk)** — the compiled `CoiliiotSenseSDK.xcframework`
-  and the full [API README](ios/sdk/README.md). No Swift source, and no
-  peer dependencies to add — unlike Android/React Native, Firebase is
+- **[`ios/sdk-ble/`](ios/sdk-ble)** — the Bluetooth part,
+  `CoiliiotSenseBLE.xcframework`, and its
+  [README](ios/sdk-ble/README.md). No Firebase inside.
+- **[`ios/sdk-cloud/`](ios/sdk-cloud)** — the Cloud part,
+  `CoiliiotSenseCloud.xcframework`, and its
+  [README](ios/sdk-cloud/README.md). No Swift source, and no peer
+  dependencies to add — unlike Android/React Native, Firebase is
   compiled directly into the framework.
 - **[`ios/demo/`](ios/demo)** — a complete, buildable native SwiftUI
   reference app exercising the same flow as the other two demos, and
@@ -78,8 +109,9 @@ into a KMP app directly, with no bridge needed.
   and what that real-device pass found.
 
 This is for OEM partners building a native iOS app instead of React
-Native. Read [`ios/sdk/README.md`](ios/sdk/README.md)'s note on Firebase
-before integrating if your own app also uses Firebase for anything else.
+Native. Read [`ios/sdk-cloud/README.md`](ios/sdk-cloud/README.md)'s note
+on Firebase before integrating the Cloud part if your own app also uses
+Firebase for anything else.
 
 ## Distribution
 
@@ -88,8 +120,11 @@ compiled artifact attached (the iOS one as a zipped `.xcframework`), so
 you don't need repo tree access to grab a copy — see each platform's own
 README for the exact install command.
 
-Release tags (e.g. `v0.2.0`) version the kit as a whole, while each
-artifact's filename carries that SDK's own package version. So the
-Android and React Native files in the `v0.2.0` release are still named
-`coiliiot-sense-sdk-0.1.0.*`: that SDK's package version hasn't changed,
-and those are the right files to install.
+Release tags (e.g. `v0.3.0`) version the kit as a whole, while the
+Android and React Native files carry that SDK's own package version. So
+the `v0.3.0` release ships `coiliiot-sense-ble-0.2.0.tgz`,
+`coiliiot-sense-cloud-0.2.0.tgz`, `coiliiot-sense-ble-0.2.0.aar` and
+`coiliiot-sense-cloud-0.2.0.aar`: those are the right files to install.
+The iOS zips (`CoiliiotSenseBLE-0.3.0.xcframework.zip`,
+`CoiliiotSenseCloud-0.3.0.xcframework.zip`) are named after the release
+tag instead.
