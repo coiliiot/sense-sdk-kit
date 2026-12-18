@@ -46,12 +46,6 @@ project was generated with [XcodeGen](https://github.com/yonaskolb/XcodeGen):
 xcodegen generate
 ```
 
-## Test account
-
-Sign in with your own Coiliiot app account (the same email and password),
-once we've turned on staging access for it. See
-[Getting started](../../README.md#getting-started-test-with-your-own-gateway), step 1.
-
 ## Run
 
 From Xcode: pick a Simulator or your own device as the run destination
@@ -59,14 +53,7 @@ and hit **Run**. A physical device needs your own Apple Developer Team
 selected in **Signing & Capabilities** first — `CODE_SIGN_STYLE:
 Automatic` handles provisioning profile selection from there.
 
-## Before BLE provisioning will actually do anything
-
-You need a physical Coiliiot RG-RW10 gateway on our staging server. A
-gateway still on production will never appear to have provisioned
-successfully against this app. You can move it yourself in the Coiliiot
-app: update it to firmware 1.0.4 or later, then set it up again and choose
-**Server: Staging**. See [Getting started](../../README.md#getting-started-test-with-your-own-gateway),
-steps 3 and 4.
+## Bluetooth permissions
 
 Tapping "Scan for Gateways" triggers iOS's Bluetooth permission prompt —
 this happens automatically the first time the app touches CoreBluetooth,

@@ -52,27 +52,12 @@ bundle install    # first time only
 bundle exec pod install
 ```
 
-## Test account
-
-Sign in with your own Coiliiot app account (the same email and password),
-once we've turned on staging access for it. See
-[Getting started](../../README.md#getting-started-test-with-your-own-gateway), step 1.
-
 ## Run
 
 ```sh
 npm start          # Metro, in one terminal
 npm run ios        # or: npm run android
 ```
-
-## Before BLE provisioning will actually do anything
-
-You need a physical Coiliiot RG-RW10 gateway on our staging server. A
-gateway still on production will never appear to have provisioned
-successfully against this app. You can move it yourself in the Coiliiot
-app: update it to firmware 1.0.4 or later, then set it up again and choose
-**Server: Staging**. See [Getting started](../../README.md#getting-started-test-with-your-own-gateway),
-steps 3 and 4.
 
 ## A design choice worth knowing about
 
