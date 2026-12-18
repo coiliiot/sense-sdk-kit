@@ -46,7 +46,7 @@ Coiliiot account.
 
 Sign in with your own Coiliiot app account (the same email and password),
 once we've turned on staging access for it. See
-[Getting started, step 1](../../README.md#step-1-send-us-your-app-account).
+[Getting started](../../README.md#getting-started-test-with-your-own-gateway), step 1.
 
 ## Run
 

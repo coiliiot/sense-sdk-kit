@@ -14,7 +14,10 @@ demo app to copy from freely.
 This guide moves one of your RG-RW10 gateways to our **staging** server, so
 you can try the SDKs and the server API with real devices. It takes about
 15 minutes. You can move the gateway back to production whenever you like
-(see [Going back to production](#going-back-to-production)).
+(see "Going back to production" at the end of the steps).
+
+<details>
+<summary><b>Show the steps</b> (5 steps, with GIFs)</summary>
 
 You need:
 
@@ -144,6 +147,8 @@ staging.
 
 For anything else, reply to our email and include your gateway ID (on the
 gateway's label and in the app).
+
+</details>
 
 ## Two parts: Bluetooth and Cloud
 
