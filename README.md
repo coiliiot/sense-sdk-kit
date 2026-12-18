@@ -31,22 +31,20 @@ Bluetooth part alone, with no Coiliiot account.
 
 ## Before you start
 
-For the Cloud part, two things only Coiliiot can set up for you — reach
-out before trying the demo apps' cloud steps or integrating the Cloud
-part, or you'll be stuck at the sign-in screen or unable to provision a
-gateway:
+**Follow [GETTING_STARTED.md](GETTING_STARTED.md) first.** The Cloud part,
+the demo apps' cloud steps and the server API all work on our **staging**
+server, and need two things:
 
-- **A staging test account.** There's no self-serve sign-up — sandbox
-  accounts on `coiliiot-sense-staging` are provisioned individually per
-  OEM, to keep each partner's test data isolated. Contact Coiliiot for a
-  test account's email and password.
-- **A gateway flashed for staging.** If your RG-RW10 gateway is already
-  connected to production, it needs to be OTA'd to firmware pointed at
-  `coiliiot-sense-staging` before it'll provision successfully against
-  any of these demo apps — a gateway running production firmware will
-  never appear to work here, since it's talking to a different Firebase
-  project entirely. This isn't something you can do yourself; contact
-  Coiliiot to have it OTA'd.
+- **Staging access for your Coiliiot app account.** Send us the email you
+  sign in to the Coiliiot Sense app with. We turn on staging access and
+  send you an API key. The demo apps sign in with that same email and
+  password.
+- **Your gateway moved to staging.** You do this yourself in the Coiliiot
+  app: update the gateway to firmware 1.0.4 or later, then set it up again
+  and choose **Server: Staging**. A gateway still on production will never
+  show up as working in the demo apps.
+
+The guide walks through both, with screenshots, in about 15 minutes.
 
 ## Server API
 

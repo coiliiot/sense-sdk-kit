@@ -54,9 +54,9 @@ bundle exec pod install
 
 ## Test account
 
-There's no self-serve sign-up — sandbox accounts are provisioned
-individually per OEM. Contact Coiliiot for a test account's email and
-password; enter them on the app's sign-in screen.
+Sign in with your own Coiliiot app account (the same email and password),
+once we've turned on staging access for it. See
+[GETTING_STARTED.md](../../GETTING_STARTED.md), step 1.
 
 ## Run
 
@@ -67,13 +67,12 @@ npm run ios        # or: npm run android
 
 ## Before BLE provisioning will actually do anything
 
-You need a physical Coiliiot RG-RW10 gateway already flashed with firmware
-pointed at `coiliiot-sense-staging` (not the default production build). A
-gateway running production firmware will never appear to have provisioned
-successfully against this app, since it's talking to a different Firebase
-project entirely. If your gateway is currently connected to production,
-this isn't something you can do yourself — contact Coiliiot to have it
-OTA'd to staging firmware first.
+You need a physical Coiliiot RG-RW10 gateway on our staging server. A
+gateway still on production will never appear to have provisioned
+successfully against this app. You can move it yourself in the Coiliiot
+app: update it to firmware 1.0.4 or later, then set it up again and choose
+**Server: Staging**. See [GETTING_STARTED.md](../../GETTING_STARTED.md),
+steps 3 and 4.
 
 ## A design choice worth knowing about
 
