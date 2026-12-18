@@ -46,7 +46,7 @@ Coiliiot account.
 
 Sign in with your own Coiliiot app account (the same email and password),
 once we've turned on staging access for it. See
-[GETTING_STARTED.md](../../GETTING_STARTED.md), step 1.
+[Getting started, step 1](../../README.md#step-1-send-us-your-app-account).
 
 ## Run
 
@@ -63,7 +63,7 @@ You need a physical Coiliiot RG-RW10 gateway on our staging server. A
 gateway still on production will never appear to have provisioned
 successfully against this app. You can move it yourself in the Coiliiot
 app: update it to firmware 1.0.4 or later, then set it up again and choose
-**Server: Staging**. See [GETTING_STARTED.md](../../GETTING_STARTED.md),
+**Server: Staging**. See [Getting started](../../README.md#getting-started-test-with-your-own-gateway),
 steps 3 and 4.
 
 Tapping "Scan for Gateways" triggers Android's runtime permission dialog
