@@ -27,15 +27,17 @@ Open this folder in Android Studio, or from the command line:
 ```
 
 The SDK is referenced directly from
-`../sdk-ble/coiliiot-sense-ble-0.3.0.aar` and
-`../sdk-cloud/coiliiot-sense-cloud-0.3.0.aar` — already wired up in
+`../sdk-ble/coiliiot-sense-ble-0.4.0.aar` and
+`../sdk-cloud/coiliiot-sense-cloud-0.4.0.aar` — already wired up in
 `app/build.gradle.kts`, nothing to install separately.
 
 The demo uses both parts of the SDK. **It starts with sign-in**: the
 demo gateways run Coiliiot's staging firmware, and that firmware needs the
 signed-in user's account ID along with the WiFi details. Each step on the
 screen says which part it uses: sign-in, register and the sensor steps are
-the Cloud part; scan and send WiFi details are the Bluetooth part. The
+the Cloud part; scan, send WiFi details and the optional firmware update are the Bluetooth
+part. The scan lists every gateway with a model name from "RW10" to "RW99"
+in its Bluetooth name. The
 sandbox config in the code is only used by the Cloud part.
 
 The Bluetooth part doesn't need the Cloud part. An app for custom firmware

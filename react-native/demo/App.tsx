@@ -4,7 +4,7 @@
  * Uses both of the SDK's parts:
  *
  * - Bluetooth (`@coiliiot/sense-ble`): scan for a gateway, connect,
- *   send WiFi credentials.
+ *   send WiFi credentials, start a firmware update.
  * - Cloud (`@coiliiot/sense-cloud`): sign in, register the gateway to
  *   your account, claim sensors it hears over RF, then read/unclaim them.
  *
@@ -37,7 +37,9 @@ import {
   connectToGateway,
   disconnectFromGateway,
   sendWifiCredentials,
+  startFirmwareUpdate,
   ProvisioningStage,
+  FirmwareUpdateStage,
   ProvisioningUnconfirmedError,
   DiscoveredGateway,
 } from '@coiliiot/sense-ble';
@@ -56,6 +58,10 @@ import {
   SdkSensor,
   LatestSensorData,
 } from '@coiliiot/sense-cloud';
+
+// Finds every model from RW10 to RW99, whatever brand is in its Bluetooth
+// name. In your own app, pass your gateways' name, e.g. ['AcmeHub'].
+const GATEWAY_NAMES = Array.from({ length: 90 }, (_, i) => `RW${i + 10}`);
 
 // Only the Cloud part uses this: Coiliiot-provided sandbox config for
 // coiliiot-sense-staging. The Bluetooth part needs no configuration. This
@@ -228,6 +234,51 @@ function Button({
   );
 }
 
+// Two or more options side by side, one of them selected.
+function Choice({
+  options,
+  selected,
+  onSelect,
+  disabled,
+}: {
+  options: string[];
+  selected: number;
+  onSelect: (index: number) => void;
+  disabled?: boolean;
+}) {
+  const theme = useTheme();
+  return (
+    <View style={[styles.choice, disabled && styles.buttonDisabled]}>
+      {options.map((option, index) => (
+        <TouchableOpacity
+          key={option}
+          accessibilityRole="radio"
+          accessibilityState={{ selected: index === selected, disabled }}
+          style={[
+            styles.choiceOption,
+            { borderColor: theme.bluetoothPart },
+            index === selected && { backgroundColor: theme.bluetoothPart },
+          ]}
+          onPress={() => onSelect(index)}
+          disabled={disabled}
+        >
+          <Text
+            style={[
+              styles.choiceText,
+              {
+                color:
+                  index === selected ? theme.background : theme.bluetoothPart,
+              },
+            ]}
+          >
+            {option}
+          </Text>
+        </TouchableOpacity>
+      ))}
+    </View>
+  );
+}
+
 function Hint({ children }: { children: React.ReactNode }) {
   const theme = useTheme();
   return (
@@ -269,6 +320,12 @@ function App() {
   const [ssid, setSsid] = useState('');
   const [wifiPassword, setWifiPassword] = useState('');
 
+  // Step 3 does one or the other: startFirmwareUpdate() also sends the WiFi
+  // details, so it replaces sendWifiCredentials().
+  const [updateFirmware, setUpdateFirmware] = useState(false);
+  const [firmwareUrl, setFirmwareUrl] = useState('');
+  const [firmwareVersion, setFirmwareVersion] = useState('');
+
   const [gatewayId, setGatewayId] = useState(''); // known once connected/provisioned; never hand-typed
   const [activeGatewayId, setActiveGatewayId] = useState('');
   // The gateway got the WiFi details but its answer never arrived over
@@ -289,16 +346,27 @@ function App() {
   // by the button handlers.
   const [scanning, setScanning] = useState(false);
   const [scannedDevices, setScannedDevices] = useState<DiscoveredGateway[]>([]);
+  // The last scan ended with an empty list.
+  const [scanFoundNothing, setScanFoundNothing] = useState(false);
   const stopScanRef = useRef<(() => void) | null>(null);
 
   const handleStartScan = () => {
     stopScanRef.current?.();
     setScannedDevices([]);
+    setScanFoundNothing(false);
     setScanning(true);
+    let foundAny = false;
     stopScanRef.current = scanForGateways(
-      devices => setScannedDevices(devices),
+      devices => {
+        foundAny = true;
+        setScannedDevices(devices);
+      },
       err => log(`Scan error: ${err.message}`, true),
-      () => setScanning(false),
+      () => {
+        setScanning(false);
+        setScanFoundNothing(!foundAny);
+      },
+      { names: GATEWAY_NAMES },
     );
   };
 
@@ -485,6 +553,61 @@ function App() {
       // retry with corrected credentials, same as the main app.
     });
 
+  const handleStartUpdate = () =>
+    runStep('startUpdate', async () => {
+      if (!connectedGatewayId) {
+        return;
+      }
+      const id = connectedGatewayId;
+      const connectionClosed = () => {
+        setScannedDevices(prev => prev.filter(d => d.id !== id));
+        setConnectedGatewayId(null);
+      };
+      try {
+        const result = await startFirmwareUpdate(
+          id,
+          ssid,
+          wifiPassword,
+          firmwareUrl.trim(),
+          firmwareVersion.trim(),
+          {
+            accountId: getCurrentUserId(), // see handleSendCredentials
+            onProgress: (stage: FirmwareUpdateStage) => {
+              log(`Update: ${stage}`);
+              if (stage === 'server_fail') {
+                connectionClosed();
+              }
+            },
+          },
+        );
+        connectionClosed();
+        if (result === 'already_installed') {
+          log(
+            `Gateway ${abbreviateId(
+              id,
+            )} already runs ${firmwareVersion}. Normal setup is done.`,
+          );
+          setSetupUnconfirmed(false);
+          setGatewayId(id);
+        } else {
+          // Not proof of the install: a real app checks the version the
+          // gateway reports to its cloud.
+          log(
+            `Gateway ${abbreviateId(
+              id,
+            )} started the update and closed the connection. Check its version once it's back online.`,
+          );
+        }
+      } catch (err) {
+        if (err instanceof ProvisioningUnconfirmedError) {
+          connectionClosed();
+        }
+        // On wifi_fail and ota_fail the connection stays open, so the form
+        // stays usable for another try.
+        throw err;
+      }
+    });
+
   const handleRegisterGateway = () =>
     runStep('registerGateway', async () => {
       const gateway = await registerGateway(gatewayId);
@@ -604,8 +727,13 @@ function App() {
                     <Hint>Scanning…</Hint>
                   </View>
                 ) : null}
-                {!scanning && scannedDevices.length === 0 ? (
-                  <Hint>None found.</Hint>
+                {scanFoundNothing ? (
+                  <Text
+                    style={[styles.statusText, { color: theme.connectingText }]}
+                  >
+                    No gateways found. Hold the gateway's Reset button for 5
+                    seconds, then scan again.
+                  </Text>
                 ) : null}
                 {scannedDevices.length > 0
                   ? scannedDevices.map(device => {
@@ -666,7 +794,7 @@ function App() {
 
               {connectedGatewayId || gatewayId ? (
                 <Section
-                  title="3. Send WiFi credentials"
+                  title="3. Set up the gateway"
                   part="Bluetooth"
                   done={!connectedGatewayId && !!gatewayId}
                 >
@@ -677,6 +805,12 @@ function App() {
                           gatewayId,
                         )}.`}
                   </Hint>
+                  <Choice
+                    options={['WiFi only', 'WiFi + firmware update']}
+                    selected={updateFirmware ? 1 : 0}
+                    onSelect={index => setUpdateFirmware(index === 1)}
+                    disabled={busy || !connectedGatewayId}
+                  />
                   <ThemedInput
                     value={ssid}
                     onChangeText={setSsid}
@@ -690,13 +824,41 @@ function App() {
                     placeholder="WiFi password"
                     editable={!!connectedGatewayId}
                   />
+                  {updateFirmware ? (
+                    <>
+                      <ThemedInput
+                        value={firmwareUrl}
+                        onChangeText={setFirmwareUrl}
+                        autoCapitalize="none"
+                        autoCorrect={false}
+                        placeholder="Firmware link (https://…)"
+                        editable={!!connectedGatewayId}
+                      />
+                      <ThemedInput
+                        value={firmwareVersion}
+                        onChangeText={setFirmwareVersion}
+                        autoCapitalize="none"
+                        autoCorrect={false}
+                        placeholder="Firmware version"
+                        editable={!!connectedGatewayId}
+                      />
+                    </>
+                  ) : null}
                   <Button
-                    title="Send Credentials"
-                    onPress={handleSendCredentials}
-                    disabled={
-                      busy || !connectedGatewayId || !ssid || !wifiPassword
+                    title="Send to Gateway"
+                    onPress={
+                      updateFirmware ? handleStartUpdate : handleSendCredentials
                     }
-                    loading={busyKey === 'sendCredentials'}
+                    disabled={
+                      busy ||
+                      !connectedGatewayId ||
+                      !ssid ||
+                      !wifiPassword ||
+                      (updateFirmware && (!firmwareUrl || !firmwareVersion))
+                    }
+                    loading={
+                      busyKey === 'sendCredentials' || busyKey === 'startUpdate'
+                    }
                   />
                 </Section>
               ) : null}
@@ -889,6 +1051,17 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     minWidth: 44,
   },
+  choice: { flexDirection: 'row', gap: 8 },
+  choiceOption: {
+    flex: 1,
+    borderWidth: 1,
+    borderRadius: 6,
+    paddingVertical: 10,
+    paddingHorizontal: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  choiceText: { fontWeight: '600', textAlign: 'center' },
   buttonDisabled: { opacity: 0.4 },
   inputDisabled: { opacity: 0.4 },
   buttonText: { color: '#fff', fontWeight: '600' },

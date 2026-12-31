@@ -156,7 +156,7 @@ The SDK comes in two parts that don't depend on each other:
 
 | Part | What it does | Needs |
 |---|---|---|
-| **Bluetooth** | Find a gateway nearby, connect, send it WiFi details | Nothing from Coiliiot: no account, no Firebase |
+| **Bluetooth** | Find a gateway nearby, connect, send it WiFi details, start a firmware update | Nothing from Coiliiot: no account, no Firebase |
 | **Cloud** | Sign in, add gateways and sensors to an account, latest readings | A staging account (see [Getting started](#getting-started-test-with-your-own-gateway)) |
 
 | Your gateways… | Use |
@@ -187,10 +187,10 @@ we send with your staging account.
 <img src="docs/demo.gif" alt="RN demo app: sign in, scan, provision, register, claim sensors" width="320">
 
 - **[`react-native/sdk-ble/`](react-native/sdk-ble)** — the Bluetooth
-  part, `@coiliiot/sense-ble` (`coiliiot-sense-ble-0.3.0.tgz`), and its
+  part, `@coiliiot/sense-ble` (`coiliiot-sense-ble-0.4.0.tgz`), and its
   [README](react-native/sdk-ble/README.md). No Firebase packages needed.
 - **[`react-native/sdk-cloud/`](react-native/sdk-cloud)** — the Cloud
-  part, `@coiliiot/sense-cloud` (`coiliiot-sense-cloud-0.3.0.tgz`), and its
+  part, `@coiliiot/sense-cloud` (`coiliiot-sense-cloud-0.4.0.tgz`), and its
   [README](react-native/sdk-cloud/README.md). No TypeScript source.
 - **[`react-native/demo/`](react-native/demo)** — a complete,
   buildable reference app. See
@@ -242,9 +242,9 @@ compiled artifact attached (the iOS one as a zipped `.xcframework`), so
 you don't need repo tree access to grab a copy — see each platform's own
 README for the exact install command.
 
-Release tags (e.g. `v0.3.0`) version the kit as a whole, and every file
-in a release carries the same number: the `v0.3.0` release ships
-`coiliiot-sense-ble-0.3.0.tgz`, `coiliiot-sense-cloud-0.3.0.tgz`,
-`coiliiot-sense-ble-0.3.0.aar`, `coiliiot-sense-cloud-0.3.0.aar`,
-`CoiliiotSenseBLE-0.3.0.xcframework.zip` and
-`CoiliiotSenseCloud-0.3.0.xcframework.zip`.
+Release tags (e.g. `v0.4.0`) version the kit as a whole, and every file
+in a release carries the same number: the `v0.4.0` release ships
+`coiliiot-sense-ble-0.4.0.tgz`, `coiliiot-sense-cloud-0.4.0.tgz`,
+`coiliiot-sense-ble-0.4.0.aar`, `coiliiot-sense-cloud-0.4.0.aar`,
+`CoiliiotSenseBLE-0.4.0.xcframework.zip` and
+`CoiliiotSenseCloud-0.4.0.xcframework.zip`.

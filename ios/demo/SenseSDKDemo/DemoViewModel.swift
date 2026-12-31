@@ -63,6 +63,12 @@ final class DemoViewModel: ObservableObject {
     @Published var ssid = ""
     @Published var wifiPassword = ""
 
+    // Step 3 does one or the other: startFirmwareUpdate() also sends the WiFi
+    // details, so it replaces sendWifiCredentials().
+    @Published var updateFirmware = false
+    @Published var firmwareUrl = ""
+    @Published var firmwareVersion = ""
+
     // Known once connected/provisioned; never hand-typed.
     @Published var gatewayId = ""
     @Published var activeGatewayId = ""
@@ -80,6 +86,7 @@ final class DemoViewModel: ObservableObject {
     // state the user watches and can stop/restart at any point.
     @Published var scanning = false
     @Published var scannedDevices: [DiscoveredGateway] = []
+    @Published var scanFoundNothing = false // the last scan ended with an empty list
     private var stopScanFn: (() -> Void)?
 
     // Connecting is separate from sending credentials — the WiFi form only
@@ -126,8 +133,13 @@ final class DemoViewModel: ObservableObject {
     func startScan() {
         stopScanFn?()
         scannedDevices = []
+        scanFoundNothing = false
         scanning = true
         stopScanFn = CoiliiotSenseBLE.scanForGateways(
+            // Finds every model from RW10 to RW99, whatever brand is in its
+            // Bluetooth name. In your own app, pass your gateways' name, e.g.
+            // ["AcmeHub"].
+            names: (10...99).map { "RW\($0)" },
             onUpdate: { [weak self] devices in
                 Task { @MainActor in self?.scannedDevices = devices }
             },
@@ -135,7 +147,11 @@ final class DemoViewModel: ObservableObject {
                 Task { @MainActor in self?.log("Scan error: \(error.localizedDescription)", isError: true) }
             },
             onEnd: { [weak self] in
-                Task { @MainActor in self?.scanning = false }
+                Task { @MainActor in
+                    guard let self else { return }
+                    self.scanning = false
+                    self.scanFoundNothing = self.scannedDevices.isEmpty
+                }
             }
         )
     }
@@ -271,6 +287,51 @@ final class DemoViewModel: ObservableObject {
             // stays visible to retry with corrected credentials, same as
             // the main app.
         }
+    }
+
+    func startUpdate() {
+        runStep("startUpdate") { [weak self] in
+            guard let self, let id = self.connectedGatewayId else { return }
+            let result: FirmwareUpdateResult
+            do {
+                result = try await CoiliiotSenseBLE.startFirmwareUpdate(
+                    id,
+                    ssid: self.ssid,
+                    password: self.wifiPassword,
+                    url: self.firmwareUrl.trimmingCharacters(in: .whitespaces),
+                    version: self.firmwareVersion.trimmingCharacters(in: .whitespaces),
+                    accountId: try CoiliiotSenseCloud.getCurrentUserId(), // see sendCredentials()
+                    onProgress: { [weak self] stage in
+                        Task { @MainActor in
+                            self?.log("Update: \(stage)")
+                            if stage == .serverFail {
+                                self?.connectionClosed(id)
+                            }
+                        }
+                    }
+                )
+            } catch SenseBleError.provisioningUnconfirmed {
+                self.connectionClosed(id)
+                throw SenseBleError.provisioningUnconfirmed(gatewayId: id)
+            }
+            // On .wifiFail and .otaFail the connection stays open, so the
+            // form stays usable for another try.
+            self.connectionClosed(id)
+            if result == .alreadyInstalled {
+                self.log("Gateway \(abbreviateId(id)) already runs \(self.firmwareVersion). Normal setup is done.")
+                self.setupUnconfirmed = false
+                self.gatewayId = id
+            } else {
+                // Not proof of the install: a real app checks the version the
+                // gateway reports to its cloud.
+                self.log("Gateway \(abbreviateId(id)) started the update and closed the connection. Check its version once it's back online.")
+            }
+        }
+    }
+
+    private func connectionClosed(_ id: String) {
+        scannedDevices.removeAll { $0.id == id }
+        connectedGatewayId = nil
     }
 
     func registerGateway() {

@@ -56,8 +56,10 @@ struct ContentView: View {
                         } else {
                             DemoButton("Scan for Gateways", enabled: !viewModel.busy, action: viewModel.startScan)
                         }
-                        if !viewModel.scanning && viewModel.scannedDevices.isEmpty {
-                            Hint("None found.")
+                        if viewModel.scanFoundNothing {
+                            Text("No gateways found. Hold the gateway's Reset button for 5 seconds, then scan again.")
+                                .font(.subheadline.bold())
+                                .foregroundColor(connectingAmber)
                         }
                         ForEach(viewModel.scannedDevices, id: \.id) { device in
                             DeviceRow(device: device, viewModel: viewModel)
@@ -66,7 +68,7 @@ struct ContentView: View {
 
                     if viewModel.connectedGatewayId != nil || !viewModel.gatewayId.isEmpty {
                         Section(
-                            title: "3. Send WiFi credentials",
+                            title: "3. Set up the gateway",
                             part: .bluetooth,
                             done: viewModel.connectedGatewayId == nil && !viewModel.gatewayId.isEmpty
                         ) {
@@ -74,18 +76,39 @@ struct ContentView: View {
                                 viewModel.connectedGatewayId.map { "Connected to \(abbreviateId($0))." }
                                     ?? "Credentials already sent for \(abbreviateId(viewModel.gatewayId))."
                             )
+                            Picker("What to do", selection: $viewModel.updateFirmware) {
+                                Text("WiFi only").tag(false)
+                                Text("WiFi + firmware update").tag(true)
+                            }
+                            .pickerStyle(.segmented)
+                            .disabled(viewModel.busy || viewModel.connectedGatewayId == nil)
                             TextField("WiFi SSID", text: $viewModel.ssid)
                                 .textFieldStyle(.roundedBorder)
                                 .disabled(viewModel.connectedGatewayId == nil)
                             SecureField("WiFi password", text: $viewModel.wifiPassword)
                                 .textFieldStyle(.roundedBorder)
                                 .disabled(viewModel.connectedGatewayId == nil)
+                            if viewModel.updateFirmware {
+                                TextField("Firmware link (https://…)", text: $viewModel.firmwareUrl)
+                                    .textInputAutocapitalization(.never)
+                                    .autocorrectionDisabled()
+                                    .keyboardType(.URL)
+                                    .textFieldStyle(.roundedBorder)
+                                    .disabled(viewModel.connectedGatewayId == nil)
+                                TextField("Firmware version", text: $viewModel.firmwareVersion)
+                                    .textInputAutocapitalization(.never)
+                                    .autocorrectionDisabled()
+                                    .textFieldStyle(.roundedBorder)
+                                    .disabled(viewModel.connectedGatewayId == nil)
+                            }
                             DemoButton(
-                                "Send Credentials",
+                                "Send to Gateway",
                                 enabled: !viewModel.busy && viewModel.connectedGatewayId != nil
-                                    && !viewModel.ssid.isEmpty && !viewModel.wifiPassword.isEmpty,
-                                loading: viewModel.busyKey == "sendCredentials",
-                                action: viewModel.sendCredentials
+                                    && !viewModel.ssid.isEmpty && !viewModel.wifiPassword.isEmpty
+                                    && (!viewModel.updateFirmware
+                                        || (!viewModel.firmwareUrl.isEmpty && !viewModel.firmwareVersion.isEmpty)),
+                                loading: viewModel.busyKey == "sendCredentials" || viewModel.busyKey == "startUpdate",
+                                action: viewModel.updateFirmware ? viewModel.startUpdate : viewModel.sendCredentials
                             )
                         }
                     }

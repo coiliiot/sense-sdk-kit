@@ -7,6 +7,8 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.coiliiot.sensesdk.DiscoveredGateway
+import com.coiliiot.sensesdk.FirmwareUpdateResult
+import com.coiliiot.sensesdk.FirmwareUpdateStage
 import com.coiliiot.sensesdk.LatestSensorData
 import com.coiliiot.sensesdk.ProvisioningStage
 import com.coiliiot.sensesdk.ProvisioningUnconfirmedException
@@ -23,6 +25,7 @@ import com.coiliiot.sensesdk.listenForSensors
 import com.coiliiot.sensesdk.registerSensor
 import com.coiliiot.sensesdk.scanForGateways
 import com.coiliiot.sensesdk.sendWifiCredentials
+import com.coiliiot.sensesdk.startFirmwareUpdate
 import com.coiliiot.sensesdk.unregisterSensor
 // Aliased: this ViewModel has its own same-named/same-arity wrapper
 // methods (signIn(), signOut(), registerGateway(), removeGateway()) for
@@ -101,6 +104,12 @@ class DemoViewModel(application: Application) : AndroidViewModel(application) {
     var ssid by mutableStateOf(""); private set
     var wifiPassword by mutableStateOf(""); private set
 
+    // Step 3 does one or the other: startFirmwareUpdate() also sends the WiFi
+    // details, so it replaces sendWifiCredentials().
+    var updateFirmware by mutableStateOf(false); private set
+    var firmwareUrl by mutableStateOf(""); private set
+    var firmwareVersion by mutableStateOf(""); private set
+
     // Known once connected/provisioned; never hand-typed.
     var gatewayId by mutableStateOf(""); private set
     var activeGatewayId by mutableStateOf(""); private set
@@ -119,6 +128,7 @@ class DemoViewModel(application: Application) : AndroidViewModel(application) {
     // state the user watches and can stop/restart at any point.
     var scanning by mutableStateOf(false); private set
     var scannedDevices by mutableStateOf(listOf<DiscoveredGateway>()); private set
+    var scanFoundNothing by mutableStateOf(false); private set // the last scan ended with an empty list
     private var stopScanFn: (() -> Unit)? = null
 
     // Connecting is separate from sending credentials — the WiFi form only
@@ -160,6 +170,9 @@ class DemoViewModel(application: Application) : AndroidViewModel(application) {
     fun updatePassword(value: String) { password = value }
     fun updateSsid(value: String) { ssid = value }
     fun updateWifiPassword(value: String) { wifiPassword = value }
+    fun chooseUpdateFirmware(value: Boolean) { updateFirmware = value }
+    fun updateFirmwareUrl(value: String) { firmwareUrl = value }
+    fun updateFirmwareVersion(value: String) { firmwareVersion = value }
 
     fun reportPermissionDenied() {
         log("Bluetooth/location permissions were not granted.", isError = true)
@@ -168,11 +181,19 @@ class DemoViewModel(application: Application) : AndroidViewModel(application) {
     fun startScan() {
         stopScanFn?.invoke()
         scannedDevices = emptyList()
+        scanFoundNothing = false
         scanning = true
         stopScanFn = scanForGateways(
+            // Finds every model from RW10 to RW99, whatever brand is in its
+            // Bluetooth name. In your own app, pass your gateways' name, e.g.
+            // listOf("AcmeHub").
+            names = (10..99).map { "RW$it" },
             onUpdate = { devices -> scannedDevices = devices },
             onError = { e -> log("Scan error: ${e.message}", isError = true) },
-            onScanEnd = { scanning = false },
+            onScanEnd = {
+                scanning = false
+                scanFoundNothing = scannedDevices.isEmpty()
+            },
         )
     }
 
@@ -287,6 +308,46 @@ class DemoViewModel(application: Application) : AndroidViewModel(application) {
         // connection stays open on the gateway's side, so the form stays
         // visible to retry with corrected credentials, same as the main
         // app.
+    }
+
+    fun startUpdate() = runStep("startUpdate") {
+        val id = connectedGatewayId ?: return@runStep
+        fun connectionClosed() {
+            scannedDevices = scannedDevices.filter { it.id != id }
+            connectedGatewayId = null
+        }
+        val result = try {
+            startFirmwareUpdate(
+                id,
+                ssid,
+                wifiPassword,
+                url = firmwareUrl.trim(),
+                version = firmwareVersion.trim(),
+                accountId = getCurrentUserId(), // see sendCredentials()
+            ) { stage ->
+                log("Update: $stage")
+                if (stage == FirmwareUpdateStage.SERVER_FAIL) connectionClosed()
+            }
+        } catch (e: ProvisioningUnconfirmedException) {
+            connectionClosed()
+            throw e
+        }
+        // On WIFI_FAIL and OTA_FAIL the connection stays open, so the form
+        // stays usable for another try.
+        connectionClosed()
+        when (result) {
+            FirmwareUpdateResult.ALREADY_INSTALLED -> {
+                log("Gateway ${abbreviateId(id)} already runs $firmwareVersion. Normal setup is done.")
+                setupUnconfirmed = false
+                gatewayId = id
+            }
+            // Not proof of the install: a real app checks the version the
+            // gateway reports to its cloud.
+            FirmwareUpdateResult.UPDATE_STARTED -> log(
+                "Gateway ${abbreviateId(id)} started the update and closed the connection. " +
+                    "Check its version once it's back online.",
+            )
+        }
     }
 
     fun registerGateway() = runStep("registerGateway") {

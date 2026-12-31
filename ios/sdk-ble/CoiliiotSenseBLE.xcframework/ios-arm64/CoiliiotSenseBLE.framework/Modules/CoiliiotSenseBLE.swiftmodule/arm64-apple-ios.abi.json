@@ -308,6 +308,590 @@
       },
       {
         "kind": "TypeDecl",
+        "name": "FirmwareUpdateStage",
+        "printedName": "FirmwareUpdateStage",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "wifiOk",
+            "printedName": "wifiOk",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.FirmwareUpdateStage.Type) -> CoiliiotSenseBLE.FirmwareUpdateStage",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FirmwareUpdateStage",
+                    "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage",
+                    "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FirmwareUpdateStage",
+                        "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage",
+                        "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO6wifiOkyA2CmF",
+            "mangledName": "$s16CoiliiotSenseBLE19FirmwareUpdateStageO6wifiOkyA2CmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Var",
+            "name": "otaStart",
+            "printedName": "otaStart",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.FirmwareUpdateStage.Type) -> CoiliiotSenseBLE.FirmwareUpdateStage",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FirmwareUpdateStage",
+                    "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage",
+                    "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FirmwareUpdateStage",
+                        "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage",
+                        "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO8otaStartyA2CmF",
+            "mangledName": "$s16CoiliiotSenseBLE19FirmwareUpdateStageO8otaStartyA2CmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Var",
+            "name": "otaFail",
+            "printedName": "otaFail",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.FirmwareUpdateStage.Type) -> CoiliiotSenseBLE.FirmwareUpdateStage",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FirmwareUpdateStage",
+                    "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage",
+                    "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FirmwareUpdateStage",
+                        "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage",
+                        "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO7otaFailyA2CmF",
+            "mangledName": "$s16CoiliiotSenseBLE19FirmwareUpdateStageO7otaFailyA2CmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Var",
+            "name": "ok",
+            "printedName": "ok",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.FirmwareUpdateStage.Type) -> CoiliiotSenseBLE.FirmwareUpdateStage",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FirmwareUpdateStage",
+                    "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage",
+                    "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FirmwareUpdateStage",
+                        "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage",
+                        "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO2okyA2CmF",
+            "mangledName": "$s16CoiliiotSenseBLE19FirmwareUpdateStageO2okyA2CmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Var",
+            "name": "wifiFail",
+            "printedName": "wifiFail",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.FirmwareUpdateStage.Type) -> CoiliiotSenseBLE.FirmwareUpdateStage",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FirmwareUpdateStage",
+                    "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage",
+                    "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FirmwareUpdateStage",
+                        "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage",
+                        "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO8wifiFailyA2CmF",
+            "mangledName": "$s16CoiliiotSenseBLE19FirmwareUpdateStageO8wifiFailyA2CmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Var",
+            "name": "serverFail",
+            "printedName": "serverFail",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.FirmwareUpdateStage.Type) -> CoiliiotSenseBLE.FirmwareUpdateStage",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FirmwareUpdateStage",
+                    "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage",
+                    "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FirmwareUpdateStage",
+                        "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage",
+                        "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO10serverFailyA2CmF",
+            "mangledName": "$s16CoiliiotSenseBLE19FirmwareUpdateStageO10serverFailyA2CmF",
+            "moduleName": "CoiliiotSenseBLE"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FirmwareUpdateStage",
+                "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage",
+                "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FirmwareUpdateStage",
+                "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage",
+                "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s16CoiliiotSenseBLE19FirmwareUpdateStageO2eeoiySbAC_ACtFZ",
+            "moduleName": "CoiliiotSenseBLE",
+            "static": true,
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "hashValue",
+            "printedName": "hashValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO9hashValueSivp",
+            "mangledName": "$s16CoiliiotSenseBLE19FirmwareUpdateStageO9hashValueSivp",
+            "moduleName": "CoiliiotSenseBLE",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO9hashValueSivg",
+                "mangledName": "$s16CoiliiotSenseBLE19FirmwareUpdateStageO9hashValueSivg",
+                "moduleName": "CoiliiotSenseBLE",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "hash",
+            "printedName": "hash(into:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Hasher",
+                "printedName": "Swift.Hasher",
+                "paramValueOwnership": "InOut",
+                "usr": "s:s6HasherV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO4hash4intoys6HasherVz_tF",
+            "mangledName": "$s16CoiliiotSenseBLE19FirmwareUpdateStageO4hash4intoys6HasherVz_tF",
+            "moduleName": "CoiliiotSenseBLE",
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO",
+        "mangledName": "$s16CoiliiotSenseBLE19FirmwareUpdateStageO",
+        "moduleName": "CoiliiotSenseBLE",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FirmwareUpdateResult",
+        "printedName": "FirmwareUpdateResult",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "updateStarted",
+            "printedName": "updateStarted",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.FirmwareUpdateResult.Type) -> CoiliiotSenseBLE.FirmwareUpdateResult",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FirmwareUpdateResult",
+                    "printedName": "CoiliiotSenseBLE.FirmwareUpdateResult",
+                    "usr": "s:16CoiliiotSenseBLE20FirmwareUpdateResultO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.FirmwareUpdateResult.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FirmwareUpdateResult",
+                        "printedName": "CoiliiotSenseBLE.FirmwareUpdateResult",
+                        "usr": "s:16CoiliiotSenseBLE20FirmwareUpdateResultO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE20FirmwareUpdateResultO13updateStartedyA2CmF",
+            "mangledName": "$s16CoiliiotSenseBLE20FirmwareUpdateResultO13updateStartedyA2CmF",
+            "moduleName": "CoiliiotSenseBLE",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "alreadyInstalled",
+            "printedName": "alreadyInstalled",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.FirmwareUpdateResult.Type) -> CoiliiotSenseBLE.FirmwareUpdateResult",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FirmwareUpdateResult",
+                    "printedName": "CoiliiotSenseBLE.FirmwareUpdateResult",
+                    "usr": "s:16CoiliiotSenseBLE20FirmwareUpdateResultO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.FirmwareUpdateResult.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FirmwareUpdateResult",
+                        "printedName": "CoiliiotSenseBLE.FirmwareUpdateResult",
+                        "usr": "s:16CoiliiotSenseBLE20FirmwareUpdateResultO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE20FirmwareUpdateResultO16alreadyInstalledyA2CmF",
+            "mangledName": "$s16CoiliiotSenseBLE20FirmwareUpdateResultO16alreadyInstalledyA2CmF",
+            "moduleName": "CoiliiotSenseBLE",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FirmwareUpdateResult",
+                "printedName": "CoiliiotSenseBLE.FirmwareUpdateResult",
+                "usr": "s:16CoiliiotSenseBLE20FirmwareUpdateResultO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FirmwareUpdateResult",
+                "printedName": "CoiliiotSenseBLE.FirmwareUpdateResult",
+                "usr": "s:16CoiliiotSenseBLE20FirmwareUpdateResultO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16CoiliiotSenseBLE20FirmwareUpdateResultO2eeoiySbAC_ACtFZ",
+            "mangledName": "$s16CoiliiotSenseBLE20FirmwareUpdateResultO2eeoiySbAC_ACtFZ",
+            "moduleName": "CoiliiotSenseBLE",
+            "static": true,
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "hashValue",
+            "printedName": "hashValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:16CoiliiotSenseBLE20FirmwareUpdateResultO9hashValueSivp",
+            "mangledName": "$s16CoiliiotSenseBLE20FirmwareUpdateResultO9hashValueSivp",
+            "moduleName": "CoiliiotSenseBLE",
+            "implicit": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:16CoiliiotSenseBLE20FirmwareUpdateResultO9hashValueSivg",
+                "mangledName": "$s16CoiliiotSenseBLE20FirmwareUpdateResultO9hashValueSivg",
+                "moduleName": "CoiliiotSenseBLE",
+                "implicit": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "hash",
+            "printedName": "hash(into:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Hasher",
+                "printedName": "Swift.Hasher",
+                "paramValueOwnership": "InOut",
+                "usr": "s:s6HasherV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:16CoiliiotSenseBLE20FirmwareUpdateResultO4hash4intoys6HasherVz_tF",
+            "mangledName": "$s16CoiliiotSenseBLE20FirmwareUpdateResultO4hash4intoys6HasherVz_tF",
+            "moduleName": "CoiliiotSenseBLE",
+            "implicit": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:16CoiliiotSenseBLE20FirmwareUpdateResultO",
+        "mangledName": "$s16CoiliiotSenseBLE20FirmwareUpdateResultO",
+        "moduleName": "CoiliiotSenseBLE",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Equatable",
+            "printedName": "Equatable",
+            "usr": "s:SQ",
+            "mangledName": "$sSQ"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
         "name": "DiscoveredGateway",
         "printedName": "DiscoveredGateway",
         "children": [
@@ -751,6 +1335,101 @@
         "declKind": "Func",
         "usr": "s:16CoiliiotSenseBLE19sendWifiCredentials_4ssid8password9accountId10onProgressySS_S3SSgyAA17ProvisioningStageOcSgtYaKF",
         "mangledName": "$s16CoiliiotSenseBLE19sendWifiCredentials_4ssid8password9accountId10onProgressySS_S3SSgyAA17ProvisioningStageOcSgtYaKF",
+        "moduleName": "CoiliiotSenseBLE",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "throwing": true,
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "startFirmwareUpdate",
+        "printedName": "startFirmwareUpdate(_:ssid:password:url:version:accountId:onProgress:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "FirmwareUpdateResult",
+            "printedName": "CoiliiotSenseBLE.FirmwareUpdateResult",
+            "usr": "s:16CoiliiotSenseBLE20FirmwareUpdateResultO"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.String?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "hasDefaultArg": true,
+            "usr": "s:Sq"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "((CoiliiotSenseBLE.FirmwareUpdateStage) -> ())?",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.FirmwareUpdateStage) -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FirmwareUpdateStage",
+                    "printedName": "CoiliiotSenseBLE.FirmwareUpdateStage",
+                    "usr": "s:16CoiliiotSenseBLE19FirmwareUpdateStageO"
+                  }
+                ]
+              }
+            ],
+            "hasDefaultArg": true,
+            "usr": "s:Sq"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:16CoiliiotSenseBLE19startFirmwareUpdate_4ssid8password3url7version9accountId10onProgressAA0eF6ResultOSS_S5SSgyAA0eF5StageOcSgtYaKF",
+        "mangledName": "$s16CoiliiotSenseBLE19startFirmwareUpdate_4ssid8password3url7version9accountId10onProgressAA0eF6ResultOSS_S5SSgyAA0eF5StageOcSgtYaKF",
         "moduleName": "CoiliiotSenseBLE",
         "declAttributes": [
           "AccessControl",
@@ -1393,6 +2072,186 @@
           },
           {
             "kind": "Var",
+            "name": "invalidFirmwareUpdate",
+            "printedName": "invalidFirmwareUpdate",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.SenseBleError.Type) -> (Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(reason: Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.SenseBleError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE0B8BleErrorO21invalidFirmwareUpdateyACSS_tcACmF",
+            "mangledName": "$s16CoiliiotSenseBLE0B8BleErrorO21invalidFirmwareUpdateyACSS_tcACmF",
+            "moduleName": "CoiliiotSenseBLE",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "firmwareUpdateNotSupported",
+            "printedName": "firmwareUpdateNotSupported",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.SenseBleError.Type) -> (Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(gatewayId: Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.SenseBleError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE0B8BleErrorO26firmwareUpdateNotSupportedyACSS_tcACmF",
+            "mangledName": "$s16CoiliiotSenseBLE0B8BleErrorO26firmwareUpdateNotSupportedyACSS_tcACmF",
+            "moduleName": "CoiliiotSenseBLE",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "firmwareUpdateFailed",
+            "printedName": "firmwareUpdateFailed",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(CoiliiotSenseBLE.SenseBleError.Type) -> (Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> CoiliiotSenseBLE.SenseBleError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(gatewayId: Swift.String)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "CoiliiotSenseBLE.SenseBleError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "SenseBleError",
+                        "printedName": "CoiliiotSenseBLE.SenseBleError",
+                        "usr": "s:16CoiliiotSenseBLE0B8BleErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:16CoiliiotSenseBLE0B8BleErrorO20firmwareUpdateFailedyACSS_tcACmF",
+            "mangledName": "$s16CoiliiotSenseBLE0B8BleErrorO20firmwareUpdateFailedyACSS_tcACmF",
+            "moduleName": "CoiliiotSenseBLE",
+            "declAttributes": [
+              "RawDocComment"
+            ]
+          },
+          {
+            "kind": "Var",
             "name": "errorDescription",
             "printedName": "errorDescription",
             "children": [
@@ -1528,120 +2387,162 @@
     },
     {
       "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "StringLiteral",
+      "offset": 805,
+      "length": 38,
+      "value": "\"12345678-1234-5678-1234-56789abcdef3\""
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "IntegerLiteral",
+      "offset": 874,
+      "length": 3,
+      "value": "512"
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
       "kind": "Array",
-      "offset": 776,
+      "offset": 1108,
       "length": 12,
       "value": "[\"Coiliiot\"]"
     },
     {
       "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
       "kind": "StringLiteral",
-      "offset": 1095,
+      "offset": 1427,
       "length": 9,
       "value": "\"wifi_ok\""
     },
     {
       "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
       "kind": "StringLiteral",
-      "offset": 1128,
+      "offset": 1460,
       "length": 4,
       "value": "\"ok\""
     },
     {
       "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
       "kind": "StringLiteral",
-      "offset": 1162,
+      "offset": 1494,
       "length": 11,
       "value": "\"wifi_fail\""
     },
     {
       "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
       "kind": "StringLiteral",
-      "offset": 1205,
+      "offset": 1537,
       "length": 13,
       "value": "\"server_fail\""
     },
     {
       "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "StringLiteral",
+      "offset": 1580,
+      "length": 11,
+      "value": "\"ota_start\""
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "StringLiteral",
+      "offset": 1620,
+      "length": 10,
+      "value": "\"ota_fail\""
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
       "kind": "FloatLiteral",
-      "offset": 1268,
+      "offset": 1680,
       "length": 3,
       "value": "3.0"
     },
     {
       "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
       "kind": "FloatLiteral",
-      "offset": 1322,
+      "offset": 1734,
       "length": 4,
       "value": "10.0"
     },
     {
       "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
       "kind": "FloatLiteral",
-      "offset": 1537,
+      "offset": 1949,
       "length": 4,
       "value": "90.0"
     },
     {
       "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "FloatLiteral",
+      "offset": 2125,
+      "length": 5,
+      "value": "600.0"
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
       "kind": "BooleanLiteral",
-      "offset": 2823,
+      "offset": 3722,
+      "length": 5,
+      "value": "false"
+    },
+    {
+      "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
+      "kind": "BooleanLiteral",
+      "offset": 5075,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
       "kind": "IntegerLiteral",
-      "offset": 4282,
+      "offset": 5353,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
       "kind": "Dictionary",
-      "offset": 5475,
+      "offset": 6546,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
       "kind": "Dictionary",
-      "offset": 6002,
+      "offset": 7073,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
       "kind": "Dictionary",
-      "offset": 6252,
+      "offset": 7323,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
       "kind": "Dictionary",
-      "offset": 6320,
+      "offset": 7391,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
       "kind": "BooleanLiteral",
-      "offset": 6416,
+      "offset": 7487,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
       "kind": "Dictionary",
-      "offset": 6479,
+      "offset": 7550,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/ruby\/Documents\/Github\/sense-projects\/sense-sdk\/ios\/Sources\/CoiliiotSenseBLE\/Ble.swift",
       "kind": "Array",
-      "offset": 6673,
+      "offset": 7744,
       "length": 2,
       "value": "[]"
     }

@@ -18,8 +18,8 @@ A working reference app using every function below lives in the sibling
 
 ## Install
 
-Download and unzip `CoiliiotSenseCloud-0.3.0.xcframework.zip` (and, for
-Bluetooth setup, `CoiliiotSenseBLE-0.3.0.xcframework.zip`) from the
+Download and unzip `CoiliiotSenseCloud-0.4.0.xcframework.zip` (and, for
+Bluetooth setup, `CoiliiotSenseBLE-0.4.0.xcframework.zip`) from the
 [latest release](https://github.com/coiliiot/sense-sdk-kit/releases/latest),
 then drag the `.xcframework`s into your Xcode project (or add them under
 your target's **Frameworks, Libraries, and Embedded Content**, set to

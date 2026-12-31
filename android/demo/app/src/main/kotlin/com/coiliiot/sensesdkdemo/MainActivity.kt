@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -26,6 +27,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
@@ -35,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -139,8 +142,12 @@ private fun DemoScreen(vm: DemoViewModel) {
                         enabled = !vm.busy,
                     )
                 }
-                if (!vm.scanning && vm.scannedDevices.isEmpty()) {
-                    Hint("None found.")
+                if (vm.scanFoundNothing) {
+                    Text(
+                        "No gateways found. Hold the gateway's Reset button for 5 seconds, then scan again.",
+                        fontWeight = FontWeight.Bold,
+                        color = ConnectingAmber,
+                    )
                 }
                 vm.scannedDevices.forEach { device ->
                     DeviceRow(device, vm)
@@ -149,7 +156,7 @@ private fun DemoScreen(vm: DemoViewModel) {
 
             if (vm.connectedGatewayId != null || vm.gatewayId.isNotEmpty()) {
                 Section(
-                    title = "3. Send WiFi credentials",
+                    title = "3. Set up the gateway",
                     part = Part.Bluetooth,
                     done = vm.connectedGatewayId == null && vm.gatewayId.isNotEmpty(),
                 ) {
@@ -157,6 +164,9 @@ private fun DemoScreen(vm: DemoViewModel) {
                         vm.connectedGatewayId?.let { "Connected to ${abbreviateId(it)}." }
                             ?: "Credentials already sent for ${abbreviateId(vm.gatewayId)}.",
                     )
+                    val canEdit = vm.connectedGatewayId != null && !vm.busy
+                    ChoiceRow("WiFi only", !vm.updateFirmware, canEdit) { vm.chooseUpdateFirmware(false) }
+                    ChoiceRow("WiFi + firmware update", vm.updateFirmware, canEdit) { vm.chooseUpdateFirmware(true) }
                     OutlinedTextField(
                         vm.ssid,
                         vm::updateSsid,
@@ -171,11 +181,28 @@ private fun DemoScreen(vm: DemoViewModel) {
                         enabled = vm.connectedGatewayId != null,
                         modifier = Modifier.fillMaxWidth(),
                     )
+                    if (vm.updateFirmware) {
+                        OutlinedTextField(
+                            vm.firmwareUrl,
+                            vm::updateFirmwareUrl,
+                            label = { Text("Firmware link (https://…)") },
+                            enabled = vm.connectedGatewayId != null,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        OutlinedTextField(
+                            vm.firmwareVersion,
+                            vm::updateFirmwareVersion,
+                            label = { Text("Firmware version") },
+                            enabled = vm.connectedGatewayId != null,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
                     DemoButton(
-                        "Send Credentials",
-                        onClick = vm::sendCredentials,
-                        enabled = !vm.busy && vm.connectedGatewayId != null && vm.ssid.isNotEmpty() && vm.wifiPassword.isNotEmpty(),
-                        loading = vm.busyKey == "sendCredentials",
+                        "Send to Gateway",
+                        onClick = { if (vm.updateFirmware) vm.startUpdate() else vm.sendCredentials() },
+                        enabled = canEdit && vm.ssid.isNotEmpty() && vm.wifiPassword.isNotEmpty() &&
+                            (!vm.updateFirmware || (vm.firmwareUrl.isNotEmpty() && vm.firmwareVersion.isNotEmpty())),
+                        loading = vm.busyKey == "sendCredentials" || vm.busyKey == "startUpdate",
                     )
                 }
             }
@@ -248,6 +275,21 @@ private fun DemoScreen(vm: DemoViewModel) {
 private enum class Part(val label: String, val light: Color, val dark: Color) {
     Bluetooth("Bluetooth part · coiliiot-sense-ble", Color(0xFF0369A1), Color(0xFF38BDF8)),
     Cloud("Cloud part · coiliiot-sense-cloud", Color(0xFF7C3AED), Color(0xFFA78BFA)),
+}
+
+@Composable
+private fun ChoiceRow(label: String, selected: Boolean, enabled: Boolean, onSelect: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .selectable(selected = selected, enabled = enabled, role = Role.RadioButton, onClick = onSelect)
+            .padding(vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        RadioButton(selected = selected, onClick = null, enabled = enabled)
+        Text(label)
+    }
 }
 
 @Composable

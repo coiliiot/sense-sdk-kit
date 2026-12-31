@@ -16,6 +16,23 @@ public enum ProvisioningStage {
     get
   }
 }
+public enum FirmwareUpdateStage {
+  case wifiOk, otaStart, otaFail, ok, wifiFail, serverFail
+  public static func == (a: CoiliiotSenseBLE::FirmwareUpdateStage, b: CoiliiotSenseBLE::FirmwareUpdateStage) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
+public enum FirmwareUpdateResult {
+  case updateStarted
+  case alreadyInstalled
+  public static func == (a: CoiliiotSenseBLE::FirmwareUpdateResult, b: CoiliiotSenseBLE::FirmwareUpdateResult) -> Swift::Bool
+  public func hash(into hasher: inout Swift::Hasher)
+  public var hashValue: Swift::Int {
+    get
+  }
+}
 public struct DiscoveredGateway {
   public let id: Swift::String
   public let model: Swift::String
@@ -26,6 +43,7 @@ public func scanForGateways(names: [Swift::String]? = nil, onUpdate: @escaping (
 public func connectToGateway(_ gatewayId: Swift::String) async throws
 public func disconnectFromGateway(_ gatewayId: Swift::String)
 public func sendWifiCredentials(_ gatewayId: Swift::String, ssid: Swift::String, password: Swift::String, accountId: Swift::String? = nil, onProgress: ((CoiliiotSenseBLE::ProvisioningStage) -> Swift::Void)? = nil) async throws
+public func startFirmwareUpdate(_ gatewayId: Swift::String, ssid: Swift::String, password: Swift::String, url: Swift::String, version: Swift::String, accountId: Swift::String? = nil, onProgress: ((CoiliiotSenseBLE::FirmwareUpdateStage) -> Swift::Void)? = nil) async throws -> CoiliiotSenseBLE::FirmwareUpdateResult
 public enum SenseBleError : Swift::Error, Foundation::LocalizedError {
   case gatewayNotScanned(gatewayId: Swift::String)
   case gatewayNotConnected(gatewayId: Swift::String)
@@ -39,9 +57,16 @@ public enum SenseBleError : Swift::Error, Foundation::LocalizedError {
   case gatewayReachedCloudFailed
   case unexpectedProvisioningResult(Swift::String)
   case provisioningUnconfirmed(gatewayId: Swift::String)
+  case invalidFirmwareUpdate(reason: Swift::String)
+  case firmwareUpdateNotSupported(gatewayId: Swift::String)
+  case firmwareUpdateFailed(gatewayId: Swift::String)
   public var errorDescription: Swift::String? {
     get
   }
 }
 extension CoiliiotSenseBLE::ProvisioningStage : Swift::Equatable {}
 extension CoiliiotSenseBLE::ProvisioningStage : Swift::Hashable {}
+extension CoiliiotSenseBLE::FirmwareUpdateStage : Swift::Equatable {}
+extension CoiliiotSenseBLE::FirmwareUpdateStage : Swift::Hashable {}
+extension CoiliiotSenseBLE::FirmwareUpdateResult : Swift::Equatable {}
+extension CoiliiotSenseBLE::FirmwareUpdateResult : Swift::Hashable {}
